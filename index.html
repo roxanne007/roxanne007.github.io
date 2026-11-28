@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#efe6ff">
 <meta property="og:title" content="Roxy OS · Roxanne-Mary Bell">
-<meta property="og:description" content="Full stack engineer and travel creator in Sydney. Open the apps, play Ship It, spin the globe and grab the CV.">
+<meta property="og:description" content="Full stack engineer in Sydney. Open the apps, play Ship It, spin the globe and grab the CV.">
 <meta property="og:url" content="https://roxannemarybell.com">
 <meta property="og:image" content="https://roxannemarybell.com/img/roxanne.jpg">
 <title>Roxy OS</title>
-<meta name="description" content="Roxy OS: the portfolio of Roxanne-Mary Bell, full stack engineer and travel creator in Sydney. Open apps, play Ship It, spin the travel globe, use the photo booth and grab the CV.">
+<meta name="description" content="Roxy OS: the portfolio of Roxanne-Mary Bell, full stack engineer in Sydney. Open the apps, play Ship It, spin the travel globe, use the photo booth and grab the CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -197,41 +197,10 @@ a { color: inherit; }
 .stamp { display: inline-block; align-self: flex-start; padding: 6px 12px; border: 2.5px solid var(--pink); color: var(--pink); border-radius: 8px; font: 700 0.78rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; transform: rotate(-4deg); }
 .place h3 { font: 800 1.5rem/1.05 var(--f-disp); margin: 0; }
 .place p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
-.place .views { font: 800 2.2rem/1 var(--f-disp); color: var(--ink); margin-top: 10px; }
-.place .views small { font: 600 0.78rem/1 var(--f-mono); color: var(--muted); margin-left: 6px; }
 .pins { display: flex; flex-wrap: wrap; gap: 6px; }
 .pins button { padding: 5px 10px; border: 2px solid var(--line); border-radius: 999px; background: var(--win); cursor: pointer; font: 600 0.78rem/1 var(--f-body); }
 .pins button[aria-pressed="true"] { background: var(--sky); color: #17121f; }
 @media (max-width: 640px) { .passport { grid-template-columns: 1fr; grid-template-rows: minmax(300px, 50vh) auto; height: auto; } .passport aside { border-left: 0; border-top: 2px solid var(--line); } }
-
-/* content studio */
-.studio { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; padding: 18px 20px; }
-.phone { position: relative; aspect-ratio: 9 / 18; border: 3px solid var(--line); border-radius: 28px; background: linear-gradient(160deg, var(--orange), var(--pink) 55%, var(--violet)); box-shadow: 5px 5px 0 var(--shadow); overflow: hidden; color: #fff; }
-.phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 54px; height: 14px; margin-left: -27px; border-radius: 10px; background: #17121f; }
-.phone .hook { position: absolute; left: 12px; right: 12px; top: 32%; font: 800 1.2rem/1.15 var(--f-disp); text-align: center; text-shadow: 0 2px 0 rgba(0,0,0,0.25); transition: opacity .35s, transform .35s; }
-.phone .hook.out { opacity: 0; transform: translateY(-10px); }
-.phone .meta { position: absolute; left: 12px; right: 44px; bottom: 16px; font: 600 0.72rem/1.35 var(--f-body); }
-.phone .meta b { display: block; font-size: 0.82rem; }
-.phone .rail { position: absolute; right: 9px; bottom: 18px; display: flex; flex-direction: column; gap: 12px; align-items: center; font: 700 0.62rem/1 var(--f-mono); }
-.phone .rail i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.9); display: block; margin-bottom: 3px; border: 2px solid #17121f; }
-.phone .prog { position: absolute; left: 0; bottom: 0; height: 4px; background: #fff; width: 0; }
-.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.kpi { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--win-2); min-width: 0; }
-.kpi b { display: block; font: 800 1.7rem/1 var(--f-disp); font-variant-numeric: tabular-nums; }
-.kpi span { font-size: 0.78rem; color: var(--muted); }
-.bars { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-.bars li { display: grid; grid-template-columns: minmax(0, 1fr) 3.4rem; gap: 10px; align-items: end; font-size: 0.86rem; }
-.bars .lab { display: block; margin-bottom: 4px; font-weight: 600; }
-.bars .bar { height: 14px; border: 2px solid var(--line); border-radius: 6px; background: var(--win-2); overflow: hidden; }
-.bars .bar i { display: block; height: 100%; width: var(--w); background: var(--orange); border-right: 2px solid var(--line); transform-origin: left; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; }
-.bars li:first-child .bar i { background: var(--pink); }
-.bars .v { font: 700 0.85rem/1 var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; padding-bottom: 1px; }
-@keyframes grow { from { transform: scaleX(0); } }
-.vids { display: grid; gap: 8px; margin-top: 16px; }
-.vids a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 12px; text-decoration: none; background: var(--win-2); font-weight: 600; font-size: 0.9rem; transition: transform .12s, background .15s; }
-.vids a:hover { background: var(--yellow); color: #17121f; transform: translateX(4px); }
-.vids a i { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pink); border: 2px solid var(--line); font-style: normal; color: #17121f; font-size: 0.7rem; }
-@media (max-width: 640px) { .studio { grid-template-columns: 1fr; } .phone { max-width: 200px; margin-inline: auto; } }
 
 /* photo booth */
 .booth { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 16px; padding: 16px; min-height: 100%; background: repeating-linear-gradient(90deg, #b7193f 0 18px, #9a0f31 18px 36px); }
@@ -371,7 +340,6 @@ a { color: inherit; }
     <button class="logo" id="logo" type="button" aria-haspopup="menu" aria-label="Roxy OS menu"><i aria-hidden="true"></i><span>Roxy OS</span></button>
     <button class="m" type="button" data-open="projects">Projects</button>
     <button class="m" type="button" data-open="travel">Travel</button>
-    <button class="m" type="button" data-open="content">Content</button>
     <button class="m opt" type="button" data-open="booth">Photo Booth</button>
     <button class="m opt" type="button" data-open="shipit">Play</button>
     <button class="m opt" type="button" data-open="mail">Contact</button>
@@ -385,14 +353,14 @@ a { color: inherit; }
 
   <main class="desktop" id="desktop">
     <canvas id="wall" aria-hidden="true"></canvas>
-    <h1 class="sr">Roxanne-Mary Bell: full stack engineer and travel creator in Sydney</h1>
+    <h1 class="sr">Roxanne-Mary Bell: full stack engineer in Sydney</h1>
 
     <div class="icons" id="icons" aria-label="Desktop"></div>
     <button class="dicon trash" type="button" data-open="trash"><span class="tile" style="--c: var(--win)" data-icon="trash"></span><span>Trash</span></button>
 
     <div class="sticky" id="note1" style="--rot: 2.5deg">
       <b>hi, I'm Roxy 👋</b>
-      Full stack engineer by day, travel creator by night. Click anything. Drag the windows. Break stuff.
+      Full stack engineer, part-time traveller. Click anything. Drag the windows. Break stuff.
       <small>Tip: press / to search</small>
     </div>
     <div class="sticky pinkn" id="note2" style="--rot: -3deg; width: 180px">
@@ -408,12 +376,12 @@ a { color: inherit; }
     <div class="home" id="home">
       <div class="widget">
         <div class="ph"><img src="img/roxanne.jpg" alt="" width="800" height="800"><span class="r" aria-hidden="true">R</span></div>
-        <div><h2>Roxanne-Mary Bell</h2><p>Full stack engineer · travel creator · Sydney</p></div>
+        <div><h2>Roxanne-Mary Bell</h2><p>Full stack engineer · Sydney</p></div>
       </div>
       <div class="apps" id="apps"></div>
       <div class="widget" style="justify-content: space-between">
         <div><div class="clk" id="clk2">--:--</div><p>Sydney time</p></div>
-        <button class="btn p" type="button" data-open="content">332K views →</button>
+        <button class="btn p" type="button" data-open="cv">Open CV →</button>
       </div>
     </div>
 
@@ -448,12 +416,12 @@ a { color: inherit; }
     <div class="ph"><img src="img/roxanne.jpg" alt="Roxanne-Mary Bell" width="800" height="800"><span class="r" aria-hidden="true">R</span></div>
     <div>
       <h2 class="h">Roxanne-Mary Bell</h2>
-      <p class="sub">Full stack engineer and travel creator in Sydney. I build web and mobile products end to end, and I film the places I go for <b>@lostwithroxy</b>.</p>
+      <p class="sub">Full stack engineer in Sydney. I build web and mobile products end to end, from the first conversation to supporting them in production. When I'm not building, I'm usually somewhere new with a camera.</p>
       <dl>
         <dt>Builds</dt><dd>React, React Native, TypeScript, Node.js, Firebase</dd>
         <dt>Since</dt><dd>2022, freelance, shipping apps for clients and myself</dd>
         <dt>Studied</dt><dd>BSc Computer Science, University of London · Sir John's Scholarship</dd>
-        <dt>Creates</dt><dd>Travel videos on TikTok, 332K views in the last year</dd>
+        <dt>Off duty</dt><dd>Travel and photos. Open Passport or the Photo Booth.</dd>
         <dt>Status</dt><dd><span class="chip live">Open to full stack and frontend roles</span></dd>
       </dl>
       <div class="row" style="margin-top: 16px">
@@ -498,7 +466,6 @@ a { color: inherit; }
     <div class="field"><span>To</span><code id="email">roxannemaryb@gmail.com</code></div>
     <div class="field"><span>GitHub</span><a href="https://github.com/roxanne007" target="_blank" rel="noopener">github.com/roxanne007</a></div>
     <div class="field"><span>LinkedIn</span><a href="https://www.linkedin.com/in/roxanne-mary-bell-a0893013a" target="_blank" rel="noopener">roxanne-mary-bell</a></div>
-    <div class="field"><span>TikTok</span><a href="https://www.tiktok.com/@lostwithroxy" target="_blank" rel="noopener">@lostwithroxy</a></div>
     <div class="field"><span>Insta</span><a href="https://www.instagram.com/roxyybell" target="_blank" rel="noopener">@roxyybell</a></div>
     <div class="row" style="margin-top: 16px">
       <button class="btn p" type="button" data-act="copy">Copy email</button>
@@ -598,11 +565,11 @@ a { color: inherit; }
   ];
   const CATS = [['all', 'All'], ['apps', 'Apps'], ['games', 'Games'], ['art', 'Creative code'], ['web', 'Websites']];
   const PLACES = [
-    { id: 'sydney', name: 'Sydney', country: 'Australia', lat: -33.87, lon: 151.21, home: true, post: 'Home base', blurb: 'Where I live, code and film. Ocean pools, coastal walks and the harbour on a good day.' },
-    { id: 'phuket', name: 'Phuket', country: 'Thailand', lat: 7.88, lon: 98.39, views: '35K', post: 'Phuket airport tips', blurb: 'My most-watched video. Plus Circoloco Thailand, solo, at 13K views.' },
-    { id: 'kgari', name: "K'gari", country: 'Australia', lat: -25.24, lon: 153.13, views: '17K', post: "What to pack for K'gari", blurb: 'Sand tracks, Lake McKenzie and dingoes. Packing for it turned out to be a hit.' },
-    { id: 'london', name: 'London', country: 'United Kingdom', lat: 51.5, lon: -0.12, views: '13K', post: 'The Big Ben phone booth spot', blurb: 'The red phone booth photo everyone wants, and where to stand to get it.' },
-    { id: 'munich', name: 'Munich', country: 'Germany', lat: 48.14, lon: 11.58, views: '13K', post: 'A Bayern Munich game', blurb: 'An Aussie at the Allianz Arena.' },
+    { id: 'sydney', name: 'Sydney', country: 'Australia', lat: -33.87, lon: 151.21, home: true, post: 'Home base', blurb: 'Where I live and code. Ocean pools, coastal walks and the harbour on a good day.' },
+    { id: 'phuket', name: 'Phuket', country: 'Thailand', lat: 7.88, lon: 98.39, post: 'Island time', blurb: 'Beaches, long-tail boats and very good mango sticky rice.' },
+    { id: 'kgari', name: "K'gari", country: 'Australia', lat: -25.24, lon: 153.13, post: 'The world\'s largest sand island', blurb: 'Sand tracks, freshwater lakes and dingoes.' },
+    { id: 'london', name: 'London', country: 'United Kingdom', lat: 51.5, lon: -0.12, post: 'Red phone boxes', blurb: 'Long walks, big museums and the classic Big Ben photo.' },
+    { id: 'munich', name: 'Munich', country: 'Germany', lat: 48.14, lon: 11.58, post: 'Matchday', blurb: 'Watching Bayern Munich at the Allianz Arena.' },
     { id: 'vietnam', name: 'Vietnam', country: 'Vietnam', lat: 16.05, lon: 108.2, post: 'Basket boats and mountain passes', blurb: 'One of my favourite trips. The photos are in the Photo Booth app.' },
   ];
   // Photo Booth: drop photos into img/travel/ with these names and they appear automatically.
@@ -614,18 +581,12 @@ a { color: inherit; }
     { src: 'img/travel/ski.jpg', cap: 'Ski season', c: 'var(--pink)' },
     { src: 'img/travel/winter.jpg', cap: 'Winter in Europe', c: 'var(--orange)' },
   ];
-  const VIDEOS = [
-    { url: 'https://vm.tiktok.com/ZN8HUoPnP/', title: 'Featured reel #1 on TikTok' },
-    { url: 'https://vm.tiktok.com/ZN8HyRhjE/', title: 'Featured reel #2 on TikTok' },
-  ];
-  const HOOKS = ['Phuket airport tips you need before you land', "What to pack for K'gari", 'The Big Ben phone booth photo spot', 'Circoloco Thailand, solo', 'An Aussie at a Bayern Munich game'];
 
   const APPS = {
     about: { title: 'About Roxy', icon: 'user', color: 'var(--pink)', w: 600, h: 450, tpl: 'tpl-about' },
     projects: { title: 'Projects', icon: 'folder', color: 'var(--yellow)', w: 700, h: 480, build: buildProjects },
     booth: { title: 'Photo Booth', icon: 'camera', color: 'var(--violet)', w: 560, h: 580, build: buildBooth },
     travel: { title: 'Passport', icon: 'globe', color: 'var(--sky)', w: 720, h: 500, build: buildTravel },
-    content: { title: 'Lost with Roxy', icon: 'video', color: 'var(--orange)', w: 640, h: 540, build: buildContent },
     shipit: { title: 'Ship It.exe', icon: 'game', color: 'var(--lime)', w: 640, h: 470, build: buildGame },
     terminal: { title: 'Terminal', icon: 'term', color: 'var(--violet)', w: 580, h: 360, build: buildTerminal },
     fm: { title: 'Roxy FM', icon: 'music', color: 'var(--pink)', w: 380, h: 340, build: buildFM },
@@ -634,10 +595,10 @@ a { color: inherit; }
     settings: { title: 'Settings', icon: 'gear', color: 'var(--yellow)', w: 440, h: 430, tpl: 'tpl-settings' },
     trash: { title: 'Trash', icon: 'trash', color: 'var(--win-2)', w: 440, h: 330, tpl: 'tpl-trash' },
   };
-  const DESK_ICONS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'booth', 'travel', 'content'];
-  const DOCK = ['about', 'projects', 'terminal', 'shipit', '|', 'booth', 'travel', 'content', 'fm', '|', 'mail', 'settings'];
+  const DESK_ICONS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'booth', 'travel'];
+  const DOCK = ['about', 'projects', 'terminal', 'shipit', '|', 'booth', 'travel', 'fm', '|', 'mail', 'settings'];
   const DOCK_PHONE = ['about', 'projects', 'booth', 'mail'];
-  const HOME_APPS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'booth', 'travel', 'content', 'fm', 'mail', 'settings', 'trash'];
+  const HOME_APPS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'booth', 'travel', 'fm', 'mail', 'settings', 'trash'];
 
   // ---------- toast ----------
   const toastEl = $('#toast'); let toastT;
@@ -792,30 +753,10 @@ a { color: inherit; }
     return () => { alive = false; };
   }
 
-  function buildContent(body) {
-    const posts = [['Phuket airport tips', 35], ["What to pack for K'gari", 17], ['Big Ben phone booth spot', 13], ['Circoloco Thailand, solo', 13], ['Bayern Munich game', 13]];
-    body.innerHTML = `<div class="studio"><div class="phone" aria-hidden="true"><div class="hook"></div><div class="meta"><b>@lostwithroxy</b>solo travel from a Sydney girl ✈️</div><div class="rail"><span><i></i>35K</span><span><i></i>save</span><span><i></i>share</span></div><div class="prog"></div></div>
-      <div><h2 class="h">Lost with Roxy</h2><p class="sub">I film travel guides for people planning a trip: airport tips, what to pack and photo spots, one named place per video.</p>
-      <div class="kpis" style="margin-top: 14px"><div class="kpi"><b>332K</b><span>views, last 12 months</span></div><div class="kpi"><b>28%</b><span>of views from search</span></div><div class="kpi"><b>5.2K</b><span>profile visits</span></div></div>
-      <ul class="bars" aria-label="Top videos by views">${posts.map(([n, v]) => `<li><div><span class="lab">${esc(n)}</span><div class="bar"><i style="--w:${(v / 35 * 100).toFixed(0)}%"></i></div></div><span class="v">${v}K</span></li>`).join('')}</ul>
-      <div class="vids">${VIDEOS.map(v => `<a href="${v.url}" target="_blank" rel="noopener"><i aria-hidden="true">▶</i>${esc(v.title)}</a>`).join('')}</div>
-      <div class="row" style="margin-top: 14px"><a class="btn p" href="https://www.tiktok.com/@lostwithroxy" target="_blank" rel="noopener">TikTok ↗</a><a class="btn" href="https://www.instagram.com/roxyybell" target="_blank" rel="noopener">Instagram</a><button class="btn s" type="button" data-open="travel">Open Passport</button></div></div></div>`;
-    const hook = $('.hook', body), prog = $('.prog', body);
-    let i = 0, t0 = performance.now(), raf, alive = true;
-    hook.textContent = HOOKS[0];
-    (function tick(now) {
-      if (!alive) return;
-      const k = (now - t0) / 3200; prog.style.width = Math.min(100, k * 100) + '%';
-      if (k >= 1 && !reduce) { hook.classList.add('out'); setTimeout(() => { i++; hook.textContent = HOOKS[i % HOOKS.length]; hook.classList.remove('out'); }, 300); t0 = now; }
-      raf = requestAnimationFrame(tick);
-    })(t0);
-    return () => { alive = false; cancelAnimationFrame(raf); };
-  }
-
   // land mask: 72 rows x 144 columns, 2.5° cells, 1 bit per cell
   const LAND = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC/0//7gAAACAAAAAAAAAAAAAz/P//8AB4AAAADAAAAAAAABC7AP//+AAAAA4AL4AAAAAAADwLQAP/8AAAAGAD/oAIAAgEAAfG/wP/4AAAAEHf//9/gAA///1Ft4H/gAA/4V6///////8P////4+H8BAA/0/////////AP////UcHwCAH3//////////A////8BgBgAAPn////////64AGB//+B+AAAAPj///////4DAAIAf//j+AAACFP///////gOABAAP//7/gAAJH////////wMAAAAH////wAAB/////////wAAAAAD///0QAAB/////////wAAAAAB///9AAAA//X//////oAAAAAD///wAAAB6+D//////EAAAAAD///gAAAHhvb/////8IAAAAAB///AAAAPAp/////+IIAAAAAB///AAAAA8Af/////EwAAAAAAf/8AAAAH8AP/////BAAAAAAAX/4AAAAP/Ov/////gAAAAAAAP8EAAAAP///v////gAAAAAAAD4EAAAA///3x////AAAAAAAAB4AAAAA///3+H//+gAAAAAAAA4gAAAB///7/D+fgAAAAAAAAA9gYAAA///7+B8fQAAAAAAAAAHgBAAB///94BwHggAAAAAAAAA4AAAB////gAwHwwAAAAAAAAAAoAAB///+QAwBwQAAAAAAAAAF/AAAf///wAAEAAAAAAAAAAAB/gAAPv//wAICAAAAAAAAAAAB/8AAAH//gAAGGAAAAAAAAAAD/8AAAD//AAACOAAAAAAAAAAD/9AAAD/+AAAHOjAAAAAAAAAD//4AAD/8AAABCg8AAAAAAAAD//8AAB/8AAAAgAeAAAAAAAAD//8AAB/8AAAACoIAAAAAAAAB//4AAA/8AAAAACAAAAAAAAAA//wAAB/8QAAAADAAAAAAAAAAf/wAAB/8wAAAAfkAAAAAAAAAP/wAAB/4wAAAAf+AAAAAAAAAP/wAAB/wgAAAD//AAAAAAAAAP/AAAA/xgAAAH//gAAAAAAAAP8AAAA/gAAAAD//gAAAAAAAAf8AAAAfgAAAAD//gAAAAAAAAf4AAAAfAAAAAD//gAAAAAAAAf4AAAAeAAAAADg/gAAAAAAAAfgAAAAAAAAAAAAPAAAAAAAAAfAAAAAAAAAAAAAAACAAAAAAA8AAAAAAAAAAAAACAEQAAAAAAcAAAAAAAAAAAAAAAIAAAAAAA4AAAAAAAAAAAAAAAQAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAACAAAAAAAMAADMDAAAAAAAAAAGAAAAAAT/8f////wAAAAAAAAeAAAE////5//////gAAAEAP6/AAA////////////gAAP////4AAf///////////+AAD////6IDH////////////+AAH/////4AP////////////8AAf/////////////////////4////////////////////////////////////////////////';
   function buildTravel(body) {
-    body.innerHTML = `<div class="passport"><div class="gl"><canvas role="img" aria-label="Globe with flight paths from Sydney to places in my travel videos"></canvas><span class="hint">drag to spin · tap a pin</span></div><aside><span class="stamp">Passport · ${PLACES.length - 1} stamps</span><div class="place" aria-live="polite"></div><div class="pins" role="group" aria-label="Places">${PLACES.map(p => `<button type="button" data-pin="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('')}</div><a class="btn p" href="https://www.tiktok.com/@lostwithroxy" target="_blank" rel="noopener" style="align-self: flex-start">More on @lostwithroxy ↗</a></aside></div>`;
+    body.innerHTML = `<div class="passport"><div class="gl"><canvas role="img" aria-label="Globe with flight paths from Sydney to places I have travelled"></canvas><span class="hint">drag to spin · tap a pin</span></div><aside><span class="stamp">Passport · ${PLACES.length - 1} stamps</span><div class="place" aria-live="polite"></div><div class="pins" role="group" aria-label="Places">${PLACES.map(p => `<button type="button" data-pin="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('')}</div><button class="btn p" type="button" data-open="booth" style="align-self: flex-start">Open the Photo Booth</button></aside></div>`;
     const cv = $('canvas', body), g = cv.getContext('2d'), box = cv.parentElement, info = $('.place', body);
     const bin = atob(LAND), pts = [];
     for (let i = 0; i < 72; i++) for (let j = 0; j < 144; j++) { const k = i * 144 + j; if (bin.charCodeAt(k >> 3) & (128 >> (k & 7))) { const la = (90 - (i + 0.5) * 2.5) * Math.PI / 180, lo = (-180 + (j + 0.5) * 2.5) * Math.PI / 180; pts.push([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]); } }
@@ -858,7 +799,7 @@ a { color: inherit; }
     }
     function show(p) {
       sel = p; $$('[data-pin]', body).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pin === p.id)));
-      info.innerHTML = `<p class="mono" style="font-size: 0.75rem; margin: 0">${esc(p.country.toUpperCase())}</p><h3>${esc(p.name)}</h3>${p.views ? `<div class="views">${p.views}<small>views</small></div>` : ''}<p><b>${esc(p.post)}.</b> ${esc(p.blurb)}</p>`;
+      info.innerHTML = `<p class="mono" style="font-size: 0.75rem; margin: 0">${esc(p.country.toUpperCase())}</p><h3>${esc(p.name)}</h3><p><b>${esc(p.post)}.</b> ${esc(p.blurb)}</p>`;
       tYaw = p.lon * Math.PI / 180; tPitch = Math.max(-0.5, Math.min(0.5, p.lat * Math.PI / 180 * 0.7));
     }
     $('.pins', body).addEventListener('click', e => { const b = e.target.closest('[data-pin]'); if (b) show(PLACES.find(p => p.id === b.dataset.pin)); });
@@ -891,12 +832,12 @@ a { color: inherit; }
     const print = html => { const d = document.createElement('div'); d.className = 'o'; d.innerHTML = html; out.append(d); term.scrollTop = term.scrollHeight; };
     const C = {
       help: () => `<span class="y">commands</span>\n  <span class="k">whoami</span>       who is roxy\n  <span class="k">neofetch</span>     system info\n  <span class="k">ls</span>           list projects\n  <span class="k">open</span> &lt;name&gt;  open an app or project\n  <span class="k">skills</span>       the stack\n  <span class="k">travel</span>       where I've filmed\n  <span class="k">socials</span>      links\n  <span class="k">cv</span>           open the CV\n  <span class="k">hire</span>         you know you want to\n  <span class="k">theme</span>        light | dark\n  <span class="k">party</span>        🎉\n  <span class="k">clear</span>        clear the screen`,
-      whoami: () => `Roxanne-Mary Bell. Full stack engineer in Sydney, shipping web and mobile apps since 2022.\nAlso films travel guides as <span class="s">@lostwithroxy</span> (332K views last year).\nType <span class="k">help</span> for more.`,
-      neofetch: () => `<span class="k">   .-""-.   </span> <span class="y">roxy</span>@<span class="y">os</span>\n<span class="k">  /  ◉ ◉ \\  </span> ---------\n<span class="k"> |   ‿‿   | </span> <span class="s">OS</span>      Roxy OS 1.0\n<span class="k">  \\      /  </span> <span class="s">Host</span>    Sydney, Australia\n<span class="k">   '-..-'   </span> <span class="s">Uptime</span>  shipping since 2022\n             <span class="s">Stack</span>   React · React Native · TS · Node · Firebase\n             <span class="s">Degree</span>  BSc Computer Science, University of London\n             <span class="s">Hobby</span>   filming travel videos\n             <span class="s">Status</span>  <span class="p">open to work</span>`,
+      whoami: () => `Roxanne-Mary Bell. Full stack engineer in Sydney, shipping web and mobile apps since 2022.\nType <span class="k">help</span> for more.`,
+      neofetch: () => `<span class="k">   .-""-.   </span> <span class="y">roxy</span>@<span class="y">os</span>\n<span class="k">  /  ◉ ◉ \\  </span> ---------\n<span class="k"> |   ‿‿   | </span> <span class="s">OS</span>      Roxy OS 1.0\n<span class="k">  \\      /  </span> <span class="s">Host</span>    Sydney, Australia\n<span class="k">   '-..-'   </span> <span class="s">Uptime</span>  shipping since 2022\n             <span class="s">Stack</span>   React · React Native · TS · Node · Firebase\n             <span class="s">Degree</span>  BSc Computer Science, University of London\n             <span class="s">Hobby</span>   travel and photography\n             <span class="s">Status</span>  <span class="p">open to work</span>`,
       ls: () => PROJECTS.map(p => `<span class="${p.cat === 'apps' ? 'k' : p.cat === 'games' ? 'p' : p.cat === 'web' ? 's' : 'y'}">${p.id}</span>`).join('  ') + `\n<span style="opacity:.6">try: open asteroid</span>`,
       skills: () => `<span class="y">languages</span>  TypeScript JavaScript Python Java C++ C# SQL\n<span class="y">frontend</span>   React React Native Expo p5.js\n<span class="y">backend</span>    Node.js Express Django REST\n<span class="y">data</span>       Firebase Firestore MongoDB MySQL\n<span class="y">cloud</span>      AWS Docker\n<span class="y">extras</span>     Stripe Google Maps Figma Unity`,
-      travel: () => { setTimeout(() => alive && openApp('travel'), 700); return PLACES.map(p => `<span class="k">✈</span> ${p.name}, ${p.country}${p.views ? ` <span style="opacity:.6">· ${p.post} · ${p.views} views</span>` : ' <span class="p">(home)</span>'}`).join('\n') + `\n<span style="opacity:.6">opening Passport…</span>`; },
-      socials: () => `GitHub    <a href="https://github.com/roxanne007" target="_blank" rel="noopener">github.com/roxanne007</a>\nLinkedIn  <a href="https://www.linkedin.com/in/roxanne-mary-bell-a0893013a" target="_blank" rel="noopener">roxanne-mary-bell</a>\nTikTok    <a href="https://www.tiktok.com/@lostwithroxy" target="_blank" rel="noopener">@lostwithroxy</a>\nEmail     roxannemaryb@gmail.com`,
+      travel: () => { setTimeout(() => alive && openApp('travel'), 700); return PLACES.map(p => `<span class="k">✈</span> ${p.name}, ${p.country}${p.home ? ' <span class="p">(home)</span>' : ` <span style="opacity:.6">· ${p.post}</span>`}`).join('\n') + `\n<span style="opacity:.6">opening Passport…</span>`; },
+      socials: () => `GitHub    <a href="https://github.com/roxanne007" target="_blank" rel="noopener">github.com/roxanne007</a>\nLinkedIn  <a href="https://www.linkedin.com/in/roxanne-mary-bell-a0893013a" target="_blank" rel="noopener">roxanne-mary-bell</a>\nEmail     roxannemaryb@gmail.com`,
       cv: () => { setTimeout(() => openApp('cv'), 200); return 'opening CV.pdf…'; },
       hire: () => { setTimeout(() => openApp('mail'), 500); return `<span class="p">✔ permission granted.</span> Opening Mail. Great decision.`; },
       party: () => { actions.party(); return '🎉'; },
