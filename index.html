@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ece6d8">
 <meta property="og:title" content="Roxanne-Mary Bell · Full stack engineer">
-<meta property="og:description" content="Click into the retro computer to explore her projects, CV, a playable game and her travels.">
+<meta property="og:description" content="Pull up a chair at her retro computer to explore her projects, CV, a playable game and her travels.">
 <meta property="og:url" content="https://roxannemarybell.com">
 <meta property="og:image" content="https://roxannemarybell.com/img/roxanne.jpg">
 <title>Roxanne-Mary Bell</title>
@@ -66,9 +66,9 @@ a { color: inherit; }
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: radial-gradient(70% 60% at 50% 60%, #f7f3ea, #ece6d8 60%, #e2dac8); color: #16151a; transition: opacity .5s ease; }
 .intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; background-image: radial-gradient(rgba(22,21,26,0.12) 1px, transparent 1.2px); background-size: 3px 3px; mix-blend-mode: multiply; }
 .in-desktop .intro { opacity: 0; pointer-events: none; }
-.intro .bigname { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-64%); text-align: center; font: italic 400 clamp(5rem, 24vw, 26rem)/0.8 var(--f-disp); letter-spacing: -0.04em; color: #16151a; white-space: nowrap; pointer-events: none; user-select: none; }
+.intro .bigname { position: absolute; left: 0; right: 0; top: 34%; transform: translateY(-50%); text-align: center; font: italic 400 clamp(5rem, 24vw, 26rem)/0.8 var(--f-disp); letter-spacing: -0.04em; color: #16151a; white-space: nowrap; pointer-events: none; user-select: none; }
 .intro .bigname span { color: #e8327c; font-style: normal; }
-@media (max-width: 760px) { .intro .bigname { top: 24%; font-size: 26vw; } }
+@media (max-width: 760px) { .intro .bigname { top: 22%; font-size: 26vw; } }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y; z-index: 1; }
 .intro-top { position: absolute; z-index: 3; top: calc(18px + env(safe-area-inset-top, 0px)); left: var(--gl); right: var(--gr); display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 0.95rem/1.2 var(--f-pix); }
 .intro-top .who { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -77,8 +77,10 @@ a { color: inherit; }
 .skip:hover { background: #16151a; color: #f7f4ec; }
 .intro-foot { position: absolute; z-index: 3; left: var(--gl); right: var(--gr); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; pointer-events: none; }
 .intro-foot > * { pointer-events: auto; }
+.intro-foot > div { background: #f7f4ec; border: 2px solid #16151a; border-radius: 6px; box-shadow: 4px 4px 0 #16151a; padding: 12px 16px; }
 .intro-foot h1 { margin: 0; font: 400 clamp(1.6rem, 3.2vw, 2.4rem)/1 var(--f-disp); }
-.intro-foot p { margin: 6px 0 0; max-width: 34ch; color: #5f5a66; font-size: 0.95rem; }
+.intro-foot p { margin: 6px 0 0; max-width: 34ch; color: #5f5a66; font-size: 0.92rem; }
+@media (max-width: 760px) { .intro-foot > div { padding: 10px 12px; } .intro-foot h1 { font-size: 1.4rem; } .intro-foot p { font-size: 0.85rem; } }
 .cta { display: inline-flex; align-items: center; gap: 12px; border: 2px solid #16151a; border-radius: 8px; padding: 12px 18px 12px 14px; background: #16151a; color: #f7f4ec; cursor: pointer; font: 500 1.05rem/1 var(--f-pix); box-shadow: 4px 4px 0 #e8327c; transition: transform .12s, box-shadow .12s; }
 .cta i { width: 10px; height: 10px; background: #e8327c; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -382,11 +384,11 @@ a { color: inherit; }
   <canvas id="gl" aria-hidden="true"></canvas>
   <header class="intro-top">
     <div class="who"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Roxanne-Mary Bell</span><span>Full stack engineer · Sydney</span></div>
-    <button class="skip" type="button" id="skip">Skip intro →</button>
+    <button class="skip" type="button" id="skip">Skip ahead →</button>
   </header>
   <div class="intro-foot">
     <div><h1 id="intro-name">Roxanne-Mary Bell</h1><p>I build web and mobile products with React, React Native, Node.js and Firebase.</p></div>
-    <button class="cta" type="button" id="open"><i aria-hidden="true"></i><span>Click the computer to start</span></button>
+    <button class="cta" type="button" id="open"><i aria-hidden="true"></i><span>Click the screen to lean in</span></button>
   </div>
 </section>
 
@@ -403,7 +405,7 @@ a { color: inherit; }
       <span class="status"><i aria-hidden="true"></i>Open to full stack roles</span>
       <a class="cvlink" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">CV ↓</a>
       <button class="srch" id="spot-open" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button class="power" type="button" data-act="shutdown" title="Back to the intro"><span aria-hidden="true">⏻</span> Intro</button>
+      <button class="power" type="button" data-act="shutdown" title="Lean back from the computer"><span aria-hidden="true">↩</span> Lean back</button>
       <span class="clock" id="clock">Sydney</span>
     </div>
   </header>
@@ -445,7 +447,7 @@ a { color: inherit; }
   <a role="menuitem" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
   <hr>
   <button type="button" role="menuitem" data-act="tidy">Close all windows</button>
-  <button type="button" role="menuitem" data-act="shutdown">Back to the computer</button>
+  <button type="button" role="menuitem" data-act="shutdown">Lean back</button>
 </div>
 <div class="spot-bg" id="spot" hidden>
   <div class="spot" role="dialog" aria-modal="true" aria-label="Search">
@@ -535,7 +537,7 @@ a { color: inherit; }
     <div class="row" style="margin-top: 8px">
       <button class="btn" type="button" data-act="crt">CRT scanlines</button>
       <button class="btn" type="button" data-act="party">Party mode</button>
-      <button class="btn" type="button" data-act="shutdown">Back to the computer</button>
+      <button class="btn" type="button" data-act="shutdown">Lean back</button>
     </div>
   </div>
 </template>
@@ -1105,31 +1107,45 @@ a { color: inherit; }
   }
   function leaveDesktop() { document.body.classList.remove('in-desktop'); $('#intro').removeAttribute('aria-hidden'); }
 
-  // ---------- 3D retro computer intro ----------
+  // ---------- 3D first-person desk intro ----------
   const intro = (() => {
     const cv = $('#gl'), loading = $('#loading');
-    let renderer, scene, camera, rig, screen, raf, alive = false, state = 'idle', mx = 0, my = 0, t = 0, anim = null, baseDist = 9;
-    const LOOK = new (window.THREE ? THREE.Vector3 : Object)(0, 1.35, 0);
-    const SW = 1.86, SH = 1.42;
+    let renderer, scene, camera, rig, screen, steam = [], raf, alive = false, state = 'idle', mx = 0, my = 0, hx = 0, hy = 0, t = 0, anim = null, eyeZ = 6.4;
+    const SW = 1.86, SH = 1.42, EYE_Y = 3.05;
+    let LOOK, EYE;
     function ok() { if (!window.THREE) return false; try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
     function rr(w, h, r, y0 = -h / 2) { const s = new THREE.Shape(), x = -w / 2, y = y0; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
     const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.encoding = THREE.sRGBEncoding; return t; };
+    const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+    function woodTexture() {
+      const [c, g] = canvas(1024, 512);
+      g.fillStyle = '#b98455'; g.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 140; i++) { const y = Math.random() * 512, a = 0.04 + Math.random() * 0.1; g.strokeStyle = `rgba(${Math.random() < 0.5 ? '90,50,25' : '230,190,140'},${a})`; g.lineWidth = 1 + Math.random() * 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 1024; x += 64) g.lineTo(x, y + Math.sin(x / 140 + i) * 6); g.stroke(); }
+      for (let k = 0; k < 4; k++) { const x = Math.random() * 1024, y = Math.random() * 512; g.strokeStyle = 'rgba(80,45,20,0.18)'; g.lineWidth = 2; for (let r = 4; r < 30; r += 5) { g.beginPath(); g.ellipse(x, y, r * 2.4, r * 0.6, 0, 0, 7); g.stroke(); } }
+      const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 1); return t;
+    }
     function keysTexture() {
-      const c = document.createElement('canvas'); c.width = 1024; c.height = 340; const g = c.getContext('2d');
+      const [c, g] = canvas(1024, 340);
       g.fillStyle = '#d9d0ba'; g.fillRect(0, 0, 1024, 340);
-      const rows = [14, 14, 13, 12, 9];
-      rows.forEach((n, r) => { let x = 26 + r * 14; for (let k = 0; k < n; k++) { let w = 56; if (r === 4 && k === 4) w = 56 * 5 + 8 * 4; if (x + w > 1000) break; g.fillStyle = '#b8ad94'; g.beginPath(); g.roundRect(x + 2, 22 + r * 62 + 4, w, 52, 7); g.fill(); g.fillStyle = (r === 0 && k > 10) || (r === 4 && k !== 4) ? '#cfc5ad' : '#f1ead8'; g.beginPath(); g.roundRect(x, 22 + r * 62, w, 50, 7); g.fill(); x += w + 8; } });
+      [14, 14, 13, 12, 9].forEach((n, r) => { let x = 26 + r * 14; for (let k = 0; k < n; k++) { let w = 56; if (r === 4 && k === 4) w = 56 * 5 + 8 * 4; if (x + w > 1000) break; g.fillStyle = '#b8ad94'; g.beginPath(); g.roundRect(x + 2, 26 + r * 62, w, 52, 7); g.fill(); g.fillStyle = (r === 0 && k > 10) || (r === 4 && k !== 4) ? '#cfc5ad' : '#f1ead8'; g.beginPath(); g.roundRect(x, 22 + r * 62, w, 50, 7); g.fill(); x += w + 8; } });
       return tex(c);
     }
     function badgeTexture() {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 96; const g = c.getContext('2d');
-      g.clearRect(0, 0, 512, 96);
+      const [c, g] = canvas(512, 96);
       ['#e8327c', '#f39b2f', '#f4d03f', '#35b6a6'].forEach((col, i) => { g.fillStyle = col; g.fillRect(8, 18 + i * 16, 60, 11); });
       g.fillStyle = '#6d6452'; g.font = '700 54px "Pixelify Sans", monospace'; g.textBaseline = 'middle'; g.fillText('Roxanne', 88, 50);
       return tex(c);
     }
+    function noteTexture(lines, bg, fg, font) {
+      const [c, g] = canvas(256, 256);
+      g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
+      g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(0, 0, 256, 34);
+      g.fillStyle = fg; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+      lines.forEach((l, i) => g.fillText(l, 128, 108 + i * 52 - (lines.length - 1) * 18));
+      return tex(c);
+    }
     function screenTexture() {
-      const c = document.createElement('canvas'); c.width = 1024; c.height = 784; const g = c.getContext('2d');
+      const [c, g] = canvas(1024, 784);
       g.fillStyle = '#8fa0d4'; g.fillRect(0, 0, 1024, 784);
       g.fillStyle = 'rgba(20,20,50,0.16)'; for (let y = 0; y < 784; y += 4) for (let x = (y / 4) % 2 ? 2 : 0; x < 1024; x += 4) g.fillRect(x, y, 2, 2);
       g.fillStyle = '#f7f4ec'; g.fillRect(0, 0, 1024, 40); g.fillStyle = '#16151a'; g.fillRect(0, 40, 1024, 3);
@@ -1139,30 +1155,35 @@ a { color: inherit; }
       const wx = 222, wy = 190, ww = 580, wh = 360;
       g.fillStyle = '#16151a'; g.fillRect(wx + 10, wy + 10, ww, wh);
       g.fillStyle = '#f7f4ec'; g.fillRect(wx, wy, ww, wh); g.strokeStyle = '#16151a'; g.lineWidth = 4; g.strokeRect(wx, wy, ww, wh);
-      g.fillStyle = '#16151a'; g.fillRect(wx, wy + 40, ww, 3); for (let y = wy + 10; y < wy + 32; y += 5) g.fillRect(wx + 44, y, ww - 88, 2);
+      g.fillStyle = '#16151a'; g.fillRect(wx, wy + 40, ww, 3); for (let y = wy + 10; y < wy + 32; y += 5) g.fillRect(wx + 12, y, ww - 120, 2);
       g.fillStyle = '#f7f4ec'; g.fillRect(wx + ww / 2 - 80, wy + 6, 160, 30); g.fillStyle = '#16151a'; g.textAlign = 'center'; g.font = '700 24px "Pixelify Sans", monospace'; g.fillText('Welcome', wx + ww / 2, wy + 22);
-      g.strokeRect(wx + 12, wy + 12, 18, 18);
-      g.font = '700 64px "Pixelify Sans", monospace'; g.fillText('Roxanne-Mary Bell', wx + ww / 2, wy + 140);
+      g.fillStyle = '#e8327c'; g.fillRect(wx + ww - 34, wy + 10, 22, 20); g.strokeRect(wx + ww - 34, wy + 10, 22, 20);
+      g.fillStyle = '#16151a'; g.font = '700 64px "Pixelify Sans", monospace'; g.fillText('Roxanne-Mary Bell', wx + ww / 2, wy + 140);
       g.font = '500 30px "Pixelify Sans", monospace'; g.fillStyle = '#5f5a66'; g.fillText('full stack engineer · Sydney', wx + ww / 2, wy + 205);
-      g.fillStyle = '#e8327c'; g.font = '700 32px "Pixelify Sans", monospace'; g.fillText('> click to start_', wx + ww / 2, wy + 290);
+      g.fillStyle = '#e8327c'; g.font = '700 32px "Pixelify Sans", monospace'; g.fillText('> click to lean in_', wx + ww / 2, wy + 290);
       ['#f39b2f', '#9aa4b8', '#9be7b4'].forEach((col, i) => { const ix = 900, iy = 90 + i * 110; g.fillStyle = '#16151a'; g.fillRect(ix + 4, iy + 4, 64, 64); g.fillStyle = col; g.fillRect(ix, iy, 64, 64); g.strokeRect(ix, iy, 64, 64); });
       g.textAlign = 'left';
       g.fillStyle = 'rgba(0,0,0,0.08)'; for (let y = 0; y < 784; y += 3) g.fillRect(0, y, 1024, 1);
       const v = g.createRadialGradient(512, 392, 260, 512, 392, 640); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = v; g.fillRect(0, 0, 1024, 784);
       return tex(c);
     }
-    function shadowTexture() { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(60,40,20,0.38)'); gr.addColorStop(1, 'rgba(60,40,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); }
+    function radial(col) { const [c, g] = canvas(128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
     function build() {
       renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
       scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
-      scene.add(new THREE.HemisphereLight(0xfff4e2, 0xb9a988, 0.72));
-      const key = new THREE.DirectionalLight(0xfff6ea, 0.62); key.position.set(5, 7, 5); scene.add(key);
-      const rim = new THREE.DirectionalLight(0xffc9dd, 0.45); rim.position.set(-6, 3, -2); scene.add(rim);
-      const plastic = new THREE.MeshStandardMaterial({ color: 0xd9cba9, roughness: 0.66, metalness: 0 });
-      const plastic2 = new THREE.MeshStandardMaterial({ color: 0xc7b893, roughness: 0.72, metalness: 0 });
-      const dark = new THREE.MeshStandardMaterial({ color: 0x1a1918, roughness: 0.4, metalness: 0.1 });
+      camera = new THREE.PerspectiveCamera(42, 1, 0.05, 100);
+      LOOK = new THREE.Vector3(0, 1.55, 0); EYE = new THREE.Vector3(0, EYE_Y, eyeZ);
+      scene.add(new THREE.HemisphereLight(0xfff1dc, 0xa68a66, 0.7));
+      const key = new THREE.DirectionalLight(0xfff3e2, 0.6); key.position.set(5, 8, 4); scene.add(key);
+      const lampLight = new THREE.PointLight(0xffc98a, 0.9, 9, 2); lampLight.position.set(-3.1, 2.4, 0.3); scene.add(lampLight);
+      const rim = new THREE.DirectionalLight(0xffc9dd, 0.35); rim.position.set(-6, 3, -2); scene.add(rim);
+      const M = (color, rough = 0.65, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+      const plastic = M(0xd9cba9, 0.66), plastic2 = M(0xc7b893, 0.72), dark = M(0x1a1918, 0.4, 0.1);
+      // desk
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(13, 0.3, 6.6), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55 }));
+      desk.position.set(0, -0.15, 0.4); scene.add(desk);
+      const deskEdge = new THREE.Mesh(new THREE.BoxGeometry(13, 0.06, 0.06), M(0x8a5e3a, 0.5)); deskEdge.position.set(0, -0.03, 3.7); scene.add(deskEdge);
       rig = new THREE.Group(); scene.add(rig);
       const comp = new THREE.Group(); rig.add(comp);
       const BW = 2.6, BH = 3.0, BD = 2.3;
@@ -1177,22 +1198,57 @@ a { color: inherit; }
       sg.computeVertexNormals();
       screen = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: screenTexture(), toneMapped: false }));
       screen.position.set(0, 2.05, 0.07); comp.add(screen);
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.4), new THREE.MeshBasicMaterial({ map: radial('rgba(143,160,212,0.35)'), transparent: true, depthWrite: false })); glow.position.set(0, 2.05, 0.05); glow.renderOrder = -1; comp.add(glow);
       const glare = new THREE.Mesh(new THREE.PlaneGeometry(SW * 0.9, SH * 0.45), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, depthWrite: false }));
       glare.position.set(-0.15, 2.4, 0.135); glare.rotation.z = 0.12; comp.add(glare);
       const slot = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.04), dark); slot.position.set(0.62, 0.62, 0.07); comp.add(slot);
       const slotLip = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.14, 0.02), plastic2); slotLip.position.set(0.62, 0.62, 0.062); comp.add(slotLip);
       const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.16), new THREE.MeshBasicMaterial({ map: badgeTexture(), transparent: true })); badge.position.set(-0.62, 0.62, 0.068); comp.add(badge);
-      for (let i = 0; i < 6; i++) { const v = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.5, 0.9), dark); v.position.set(BW / 2 + 0.06, 1.3 + 0.002, -0.6 - i * 0.18); v.scale.y = 0.6; comp.add(v); }
-      const kb = new THREE.Group(); kb.position.set(-0.15, 0, 1.25); kb.rotation.y = 0.04; rig.add(kb);
+      const sticky = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshStandardMaterial({ map: noteTexture(['hire', 'me :)'], '#f4d03f', '#16151a', '700 52px "Pixelify Sans", monospace'), roughness: 0.9 }));
+      sticky.position.set(1.12, 2.86, 0.075); sticky.rotation.z = -0.14; comp.add(sticky);
+      // keyboard + mouse
+      const kb = new THREE.Group(); kb.position.set(-0.1, 0, 1.35); kb.rotation.y = 0.03; rig.add(kb);
       const kbBody = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(2.9, 0.98, 0.08), { depth: 0.1, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), plastic);
       kbBody.geometry.rotateX(-Math.PI / 2); kb.add(kbBody);
       const keys = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.9), new THREE.MeshStandardMaterial({ map: keysTexture(), roughness: 0.6 })); keys.rotation.x = -Math.PI / 2; keys.position.y = 0.125; kb.add(keys);
       const mouse = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.34, 0.52, 0.1), { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3 }), plastic);
-      mouse.geometry.rotateX(-Math.PI / 2); mouse.position.set(1.75, 0, 1.3); mouse.rotation.y = -0.15; rig.add(mouse);
-      const mBtn = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.01, 0.015), plastic2); mBtn.position.set(1.75, 0.155, 1.2); mBtn.rotation.y = -0.15; rig.add(mBtn);
-      const sh = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
-      sh.rotation.x = -Math.PI / 2; sh.position.set(0, -0.01, 0); rig.add(sh);
-      rig.position.y = -0.2;
+      mouse.geometry.rotateX(-Math.PI / 2); mouse.position.set(1.85, 0, 1.45); mouse.rotation.y = -0.15; rig.add(mouse);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.8), M(0xe8327c, 0.9)); pad.position.set(1.85, 0.01, 1.45); pad.rotation.y = -0.1; rig.add(pad);
+      // mug + steam
+      const mugMat = M(0xf7f4ec, 0.35);
+      const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.55, 28, 1, true), mugMat); mug.position.set(-2.35, 0.275, 1.1); mug.material.side = THREE.DoubleSide; rig.add(mug);
+      const mugBase = new THREE.Mesh(new THREE.CircleGeometry(0.24, 28), mugMat); mugBase.rotation.x = -Math.PI / 2; mugBase.position.set(-2.35, 0.005, 1.1); rig.add(mugBase);
+      const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.25, 28), M(0x4a2c1a, 0.2)); coffee.rotation.x = -Math.PI / 2; coffee.position.set(-2.35, 0.47, 1.1); rig.add(coffee);
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 10, 20, Math.PI), mugMat); handle.position.set(-2.08, 0.28, 1.1); handle.rotation.z = -Math.PI / 2; rig.add(handle);
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.272, 0.262, 0.08, 28, 1, true), M(0xe8327c, 0.5)); stripe.position.set(-2.35, 0.32, 1.1); rig.add(stripe);
+      const steamTex = radial('rgba(255,255,255,0.55)');
+      for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.35), new THREE.MeshBasicMaterial({ map: steamTex, transparent: true, depthWrite: false, opacity: 0 })); s.userData.p = i / 6; rig.add(s); steam.push(s); }
+      // plant
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.26, 0.6, 24), M(0xf7f4ec, 0.5)); pot.position.set(2.75, 0.3, -0.5); rig.add(pot);
+      const soil = new THREE.Mesh(new THREE.CircleGeometry(0.31, 20), M(0x3d2a1c, 1)); soil.rotation.x = -Math.PI / 2; soil.position.set(2.75, 0.585, -0.5); rig.add(soil);
+      const leafMat = M(0x3f9a5a, 0.6);
+      for (let i = 0; i < 9; i++) { const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), leafMat); leaf.scale.set(0.55, 2.4, 0.25); const a = i / 9 * Math.PI * 2; leaf.position.set(2.75 + Math.cos(a) * 0.14, 0.95 + (i % 3) * 0.08, -0.5 + Math.sin(a) * 0.14); leaf.rotation.set(Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55); leaf.userData.base = leaf.rotation.z; rig.add(leaf); }
+      // lamp
+      const lampMat = M(0x2a2830, 0.35, 0.3), shadeMat = M(0xe8327c, 0.5);
+      const lb = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.08, 24), lampMat); lb.position.set(-3.3, 0.04, -0.6); rig.add(lb);
+      const a1 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 8), lampMat); a1.position.set(-3.3, 0.95, -0.75); a1.rotation.x = -0.22; rig.add(a1);
+      const a2 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.2, 8), lampMat); a2.position.set(-3.0, 2.0, -0.5); a2.rotation.z = -1.0; rig.add(a2);
+      const shade = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.5, 24, 1, true), shadeMat); shade.material.side = THREE.DoubleSide; shade.position.set(-2.55, 2.15, -0.35); shade.rotation.z = 0.7; rig.add(shade);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfff1c9 })); bulb.position.set(-2.45, 2.0, -0.3); rig.add(bulb);
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: radial('rgba(255,210,140,0.35)'), transparent: true, depthWrite: false })); pool.rotation.x = -Math.PI / 2; pool.position.set(-2.4, 0.006, 0.2); rig.add(pool);
+      // notebook + pen
+      const nb = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.06, 1.3), M(0x35b6a6, 0.8)); nb.position.set(-2.7, 0.03, 2.55); nb.rotation.y = 0.35; rig.add(nb);
+      const nbp = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.062, 1.26), M(0xf7f4ec, 0.9)); nbp.position.set(-2.7, 0.034, 2.55); nbp.rotation.y = 0.35; nbp.scale.y = 0.9; rig.add(nbp);
+      const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.0, 8), M(0xe8327c, 0.4)); pen.rotation.set(Math.PI / 2, 0, 0.9); pen.position.set(-2.15, 0.07, 2.6); rig.add(pen);
+      // polaroid of Roxanne
+      const polaroid = new THREE.Group(); polaroid.position.set(2.5, 0.012, 2.5); polaroid.rotation.y = -0.4; rig.add(polaroid);
+      const pf = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.012, 1.05), M(0xffffff, 0.8)); polaroid.add(pf);
+      const photoMat = new THREE.MeshBasicMaterial({ color: 0xcfc6b4 });
+      const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.76), photoMat); photo.rotation.x = -Math.PI / 2; photo.position.set(0, 0.008, -0.08); polaroid.add(photo);
+      new THREE.TextureLoader().load('img/roxanne.jpg', tx => { tx.encoding = THREE.sRGBEncoding; photoMat.map = tx; photoMat.color.set(0xffffff); photoMat.needsUpdate = true; draw(); }, undefined, () => {});
+      // soft shadow under computer
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 4.5), new THREE.MeshBasicMaterial({ map: radial('rgba(60,35,15,0.45)'), transparent: true, depthWrite: false }));
+      sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.004, -0.9); rig.add(sh);
       cv.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
       cv.addEventListener('click', open);
       addEventListener('wheel', e => { if (state === 'idle' && e.deltaY > 12 && !document.body.classList.contains('in-desktop')) open(); }, { passive: true });
@@ -1204,21 +1260,24 @@ a { color: inherit; }
       const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
       renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
       const tanH = Math.tan(camera.fov * Math.PI / 360);
-      baseDist = Math.max(9, (4.4 / 2) / (tanH * camera.aspect));
+      eyeZ = Math.max(7.6, (3.6 / 2) / (tanH * camera.aspect) + 1.2);
+      EYE.set(0, EYE_Y + (eyeZ - 7.6) * 0.12, eyeZ);
       if (state === 'idle') placeIdle();
       draw();
     }
-    function placeIdle() { camera.position.set(0, 1.35 + 0.22 * baseDist, baseDist); camera.lookAt(LOOK); }
+    function headLook() { return LOOK.clone().add(new THREE.Vector3(hx * 1.6, -hy * 0.8, 0)); }
+    function placeIdle() { camera.position.copy(EYE); camera.position.y += reduce ? 0 : Math.sin(t * 1.5) * 0.025; camera.position.x += reduce ? 0 : Math.sin(t * 0.7) * 0.03; camera.lookAt(headLook()); }
     function draw() { if (renderer) renderer.render(scene, camera); }
+    function animProps() {
+      steam.forEach(s => { const p = (s.userData.p + t * 0.18) % 1; s.position.set(-2.35 + Math.sin(p * 9 + s.userData.p * 20) * 0.08, 0.55 + p * 1.1, 1.1); s.scale.setScalar(0.6 + p * 1.2); s.material.opacity = Math.sin(p * Math.PI) * 0.5; s.quaternion.copy(camera.quaternion); });
+      screen.material.color.setScalar(0.95 + Math.random() * 0.05);
+    }
     function loop() {
       if (!alive) return;
       t += 0.016;
-      if (state === 'idle') {
-        const ry = reduce ? -0.25 : mx * 0.35 - 0.22 + Math.sin(t * 0.4) * 0.1, rx = reduce ? 0 : my * 0.05;
-        rig.rotation.y = lerp(rig.rotation.y, ry, 0.06); rig.rotation.x = lerp(rig.rotation.x, rx, 0.06);
-        rig.position.y = -0.2 + (reduce ? 0 : Math.sin(t * 1.1) * 0.05);
-        if (!reduce) screen.material.color.setScalar(0.94 + Math.random() * 0.06);
-      } else if (anim) anim();
+      if (!reduce) animProps();
+      if (state === 'idle') { hx = lerp(hx, reduce ? 0 : mx, 0.05); hy = lerp(hy, reduce ? 0 : my, 0.05); placeIdle(); }
+      else if (anim) anim();
       draw();
       raf = requestAnimationFrame(loop);
     }
@@ -1234,15 +1293,14 @@ a { color: inherit; }
     function open() {
       if (state !== 'idle') return;
       if (!renderer || reduce) { state = 'inside'; stop(); enterDesktop(); return; }
-      state = 'flying'; screen.material.color.setScalar(1);
-      const fromPos = camera.position.clone(), fromRy = rig.rotation.y, fromRx = rig.rotation.x, fromY = rig.position.y;
-      rig.rotation.set(0, 0, 0); rig.position.y = -0.2; const pose = screenPose(); rig.rotation.set(fromRx, fromRy, 0); rig.position.y = fromY;
+      state = 'flying';
+      const fromPos = camera.position.clone(), fromLook = headLook(), pose = screenPose();
       let done = false;
-      tween(1500, (e, k) => {
-        const f = Math.min(1, e * 1.5);
-        rig.rotation.y = lerp(fromRy, 0, f); rig.rotation.x = lerp(fromRx, 0, f); rig.position.y = lerp(fromY, -0.2, f);
+      tween(1600, (e, k) => {
         camera.position.lerpVectors(fromPos, pose.pos, e);
-        camera.lookAt(LOOK.clone().lerp(pose.center, e));
+        camera.position.y += Math.sin(Math.PI * e) * 0.12;
+        camera.lookAt(fromLook.clone().lerp(pose.center, Math.min(1, e * 1.15)));
+        camera.rotateZ(Math.sin(Math.PI * e) * 0.025);
         if (k > 0.8 && !done) { done = true; enterDesktop(); }
       }, () => { state = 'inside'; stop(); });
     }
@@ -1250,12 +1308,10 @@ a { color: inherit; }
       const os = $('#os');
       const go = () => {
         os.classList.remove('crt-off'); leaveDesktop();
-        if (!renderer || reduce) { state = 'idle'; start(); if (renderer) { placeIdle(); draw(); } return; }
-        start(); state = 'flying';
-        rig.rotation.set(0, 0, 0); rig.position.y = -0.2;
+        if (!renderer || reduce) { state = 'idle'; hx = hy = 0; start(); if (renderer) { placeIdle(); draw(); } return; }
+        start(); state = 'flying'; hx = hy = 0;
         const pose = screenPose(); camera.position.copy(pose.pos); camera.lookAt(pose.center);
-        const toPos = new THREE.Vector3(0, 1.35 + 0.22 * baseDist, baseDist);
-        tween(1300, e => { camera.position.lerpVectors(pose.pos, toPos, e); camera.lookAt(pose.center.clone().lerp(LOOK, e)); }, () => { state = 'idle'; });
+        tween(1400, e => { camera.position.lerpVectors(pose.pos, EYE, e); camera.position.y += Math.sin(Math.PI * e) * 0.1; camera.lookAt(pose.center.clone().lerp(LOOK, e)); }, () => { state = 'idle'; });
       };
       if (reduce) return go();
       os.classList.remove('crt-on'); void os.offsetWidth; os.classList.add('crt-off'); setTimeout(go, 430);
@@ -1267,7 +1323,7 @@ a { color: inherit; }
       $('#skip').addEventListener('click', () => { state = 'inside'; stop(); enterDesktop(); });
       addEventListener('keydown', e => { if (e.key === 'Enter' && state === 'idle' && !document.body.classList.contains('in-desktop') && document.activeElement === document.body) open(); });
       if (!ok()) { loading.textContent = ''; $('#open').lastChild.textContent = 'Start the portfolio'; return; }
-      try { build(); loading.hidden = true; } catch (err) { loading.textContent = ''; renderer = null; return; }
+      try { build(); loading.hidden = true; } catch (err) { console.error(err); loading.textContent = ''; renderer = null; return; }
       (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px "Pixelify Sans"'), document.fonts.load('500 30px "Pixelify Sans"')]) : Promise.resolve()).catch(() => {}).then(() => { if (screen) { screen.material.map = screenTexture(); screen.material.needsUpdate = true; draw(); } });
       start();
     }
