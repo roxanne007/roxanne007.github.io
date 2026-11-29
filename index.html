@@ -105,6 +105,9 @@ a { color: inherit; }
 .menubar .cvlink:hover { background: var(--ink); color: var(--win); }
 .menubar .ico { width: 16px; height: 16px; }
 .menubar .clock { font-size: 0.95rem; white-space: nowrap; }
+.menubar .power { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border: 2px solid var(--line); border-radius: 5px; background: var(--win); cursor: pointer; font: 500 0.9rem/1.2 var(--f-pix); white-space: nowrap; }
+.menubar .power span { color: var(--pink); font-size: 1rem; }
+.menubar .power:hover { background: var(--ink); color: var(--win); }
 .menubar .srch { background: none; border: 0; cursor: pointer; padding: 3px 5px; display: flex; }
 .menubar .srch:hover { background: var(--ink); color: var(--win); }
 @media (max-width: 1100px) { .menubar .m.opt, .menubar .status { display: none; } }
@@ -163,16 +166,15 @@ a { color: inherit; }
 .win { position: absolute; pointer-events: auto; display: flex; flex-direction: column; min-width: 260px; min-height: 160px; background: var(--win); border: 2px solid var(--line); border-radius: 6px; box-shadow: 5px 5px 0 var(--shadow); overflow: hidden; }
 .win.max { left: 8px !important; top: 8px !important; width: calc(100% - 16px) !important; height: calc(100% - 96px) !important; }
 .tb { position: relative; flex: none; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; background: var(--win); border-bottom: 2px solid var(--line); cursor: grab; touch-action: none; user-select: none; }
-.win.focus .tb::before { content: ""; position: absolute; left: 30px; right: 54px; top: 7px; bottom: 7px; background: repeating-linear-gradient(var(--line) 0 2px, transparent 2px 4px); opacity: 0.85; }
+.win.focus .tb::before { content: ""; position: absolute; left: 10px; right: 98px; top: 7px; bottom: 7px; background: repeating-linear-gradient(var(--line) 0 2px, transparent 2px 4px); opacity: 0.85; }
 .tb:active { cursor: grabbing; }
 .tb .ctl { display: contents; }
-.tb .ctl button { position: relative; z-index: 1; width: 16px; height: 16px; padding: 0; border: 2px solid var(--line); background: var(--win); cursor: pointer; font-size: 0; flex: none; }
-.tb .ctl button[data-w="close"] { order: -1; }
+.tb .ctl button { position: relative; z-index: 1; width: 22px; height: 20px; padding: 0; border: 2px solid var(--line); border-radius: 4px; background: var(--win); color: var(--ink); cursor: pointer; flex: none; display: grid; place-items: center; font: 700 15px/1 var(--f-pix); }
 .tb .ctl button[data-w="min"] { order: 2; }
-.tb .ctl button[data-w="max"] { order: 3; }
-.tb .ctl button:hover { background: var(--pink); }
-.tb .ctl button[data-w="max"]::after { content: ""; position: absolute; left: 2px; top: 2px; width: 6px; height: 6px; border: 1.5px solid var(--line); }
-.tb .ctl button[data-w="min"]::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 2px; background: var(--line); }
+.tb .ctl button[data-w="max"] { order: 3; font-size: 13px; }
+.tb .ctl button[data-w="close"] { order: 4; background: var(--pink); color: #fff; font-size: 17px; }
+.tb .ctl button:hover { background: var(--ink); color: var(--win); }
+.tb .ctl button[data-w="close"]:hover { background: #16151a; color: #fff; }
 .tb .ti { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; justify-content: center; }
 .tb .ti > span:last-child, .tb .ti > svg { background: var(--win); }
 .tb .ti { gap: 0; }
@@ -210,8 +212,21 @@ a { color: inherit; }
 .grid { padding: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; align-content: start; }
 .pfile { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 2px solid transparent; background: none; cursor: pointer; text-align: left; min-width: 0; }
 .pfile:hover, .pfile:focus-visible { border-color: var(--line); background: var(--win-2); }
-.pfile .th { aspect-ratio: 16 / 10; border: 2px solid var(--line); overflow: hidden; background: var(--c, var(--win-2)); display: grid; place-items: center; box-shadow: 2px 2px 0 var(--shadow); }
-.pfile .th img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: auto; }
+.pfile { perspective: 700px; }
+.pfile .th { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; position: relative; aspect-ratio: 16 / 10; border: 2px solid var(--line); overflow: hidden; background: var(--c, var(--win-2)); display: grid; place-items: center; box-shadow: 2px 2px 0 var(--shadow); transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out, box-shadow .25s; }
+.pfile .th::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--gx) var(--gy), rgba(255,255,255,0.45), transparent 45%); }
+.pfile:hover .th { box-shadow: 6px 6px 0 var(--pink); }
+.pfile:hover .th::after { opacity: 1; }
+.pfile .th img { animation: pan 9s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes pan { from { transform: scale(1.04) translate(1.5%, 1%); } to { transform: scale(1.16) translate(-2.5%, -2%); } }
+.pfile:hover .th img { animation-duration: 3s; }
+.pfile .th b { display: block; animation: bob 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-6deg) scale(1.08); } }
+.viewer .shot img { animation: pan 12s ease-in-out infinite alternate; }
+.piano { display: grid; grid-template-columns: repeat(14, 1fr); width: 100%; height: 100%; background: #0d0c18; }
+.piano span { border-right: 1px solid rgba(255,255,255,0.08); }
+@media (prefers-reduced-motion: reduce) { .pfile .th img, .pfile .th b, .viewer .shot img { animation: none; } .pfile .th { transition: none; } }
+.pfile .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pfile .th b { font-size: 1.8rem; line-height: 1; }
 .pfile strong { font: 700 0.95rem/1.2 var(--f-pix); }
 .pfile small { font: 500 0.7rem/1.2 var(--f-mono); color: var(--muted); }
@@ -324,6 +339,7 @@ a { color: inherit; }
 .home { display: none; }
 @media (max-width: 760px) {
   .menubar .m, .menubar .cvlink, .menubar .logo > span:last-child { display: none; }
+  .menubar .clock { display: none; }
   .icons, .trash, .widget-card, .desktop .bigmark { display: none; }
   .home { display: flex; flex-direction: column; gap: 16px; position: absolute; inset: 0; z-index: 2; overflow: auto; padding: 16px var(--gr) 120px var(--gl); }
   .hw { background: var(--win); border: 2px solid var(--line); border-radius: 8px; box-shadow: 4px 4px 0 var(--shadow); padding: 12px; display: flex; gap: 12px; align-items: center; }
@@ -345,7 +361,7 @@ a { color: inherit; }
   .win .tb::before { display: none; }
   .tb .ti { justify-content: flex-start; }
   .tb .ctl button[data-w="max"], .tb .ctl button[data-w="min"] { display: none; }
-  .tb .ctl button[data-w="close"] { order: 4; width: auto; height: auto; padding: 4px 10px; font: 500 0.95rem/1.2 var(--f-pix); }
+  .tb .ctl button[data-w="close"] { order: 4; width: auto; height: auto; padding: 5px 12px; font: 500 1rem/1.2 var(--f-pix); }
   .grip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .cta i { animation: none; } .in-desktop .os.crt-on, .os.crt-off { animation: none; } .tile, .dock button { transition: none; } .intro { transition: none; } }
@@ -387,6 +403,7 @@ a { color: inherit; }
       <span class="status"><i aria-hidden="true"></i>Open to full stack roles</span>
       <a class="cvlink" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">CV ↓</a>
       <button class="srch" id="spot-open" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="power" type="button" data-act="shutdown" title="Back to the intro"><span aria-hidden="true">⏻</span> Intro</button>
       <span class="clock" id="clock">Sydney</span>
     </div>
   </header>
@@ -672,7 +689,7 @@ a { color: inherit; }
   function makeWin(id, title, icon, w, h, opt) {
     const el = document.createElement('section');
     el.className = 'win'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title); el.dataset.app = id;
-    el.innerHTML = `<header class="tb"><span class="ti">${ICONS[icon] || ''}<span>${esc(title)}</span></span><div class="ctl"><button type="button" data-w="close" aria-label="Close">${phone() ? 'Done' : ''}</button><button type="button" data-w="min" aria-label="Minimise"></button><button type="button" data-w="max" aria-label="Maximise"></button></div></header><div class="body"></div><span class="grip" aria-hidden="true"></span>`;
+    el.innerHTML = `<header class="tb"><span class="ti">${ICONS[icon] || ''}<span>${esc(title)}</span></span><div class="ctl"><button type="button" data-w="close" aria-label="Close" title="Close">${phone() ? 'Done' : '×'}</button><button type="button" data-w="min" aria-label="Minimise" title="Minimise">–</button><button type="button" data-w="max" aria-label="Maximise" title="Maximise">□</button></div></header><div class="body"></div><span class="grip" aria-hidden="true"></span>`;
     const W = desktop.clientWidth, H = desktop.clientHeight;
     const ww = Math.min(w, W - 16), hh = Math.min(h, H - 92);
     const x = opt.x ?? (W - ww) / 2 + (cascade % 6) * 26 - 60, y = opt.y ?? Math.max(10, (H - 86 - hh) / 2 + (cascade % 6) * 22 - 40);
@@ -726,23 +743,36 @@ a { color: inherit; }
   ['w-photo', 'w-clock'].forEach(id => { const el = $('#' + id); dragify(el, el, false); el.addEventListener('pointerdown', () => el.style.zIndex = ++z); });
 
   // ---------- apps ----------
+  function playPiano(el) {
+    const hues = [330, 345, 0, 20, 40, 160, 180, 200, 220, 260, 290, 310, 325, 340];
+    const keys = hues.map(() => el.appendChild(document.createElement('span'))); let t = Math.random() * 10, raf, on = true;
+    (function f() { if (!on) return; if (!reduce) t += 0.035; keys.forEach((k, i) => { const v = Math.max(0, Math.sin(t * 1.3 + i * 0.7) * 0.5 + Math.sin(t * 0.7 - i * 1.9) * 0.45); k.style.background = `linear-gradient(to top, hsla(${hues[i]}, 90%, 62%, ${Math.min(1, v + 0.15)}) ${Math.round(v * 100)}%, transparent ${Math.round(v * 100)}%)`; }); if (!reduce) raf = requestAnimationFrame(f); })();
+    return () => { on = false; cancelAnimationFrame(raf); };
+  }
+  let stopPiano = () => {};
   function buildProjects(body) {
     body.innerHTML = `<div class="side"><nav aria-label="Folders">${CATS.map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0}">${l}<span class="n">${k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === k).length}</span></button>`).join('')}</nav><div class="grid"></div></div>`;
     const grid = $('.grid', body);
     const render = cat => {
-      grid.innerHTML = PROJECTS.filter(p => cat === 'all' || p.cat === cat).map(p => `<button class="pfile" type="button" data-open="p:${p.id}"><span class="th" style="--c:${p.c || 'var(--solid-2)'}">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<b aria-hidden="true">${p.mono}</b>`}</span><strong>${esc(p.name)}</strong><small>${esc(p.how.split(' · ')[0])}</small></button>`).join('');
+      stopPiano();
+      grid.innerHTML = PROJECTS.filter(p => cat === 'all' || p.cat === cat).map((p, i) => `<button class="pfile" type="button" data-open="p:${p.id}"><span class="th" style="--c:${p.c || 'var(--solid-2)'}; --d:${(-i * 1.3).toFixed(1)}s">${p.id === 'piano' ? '<span class="piano" aria-hidden="true"></span>' : p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<b aria-hidden="true">${p.mono}</b>`}</span><strong>${esc(p.name)}</strong><small>${esc(p.how.split(' · ')[0])}</small></button>`).join('');
+      const pn = $('.piano', grid); if (pn) stopPiano = playPiano(pn);
+      if (fine && !reduce) $$('.pfile', grid).forEach(b => { const th = $('.th', b);
+        b.addEventListener('pointermove', e => { const r = th.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; th.style.setProperty('--ry', ((x - 0.5) * 18).toFixed(1) + 'deg'); th.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(1) + 'deg'); th.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); th.style.setProperty('--gy', (y * 100).toFixed(0) + '%'); });
+        b.addEventListener('pointerleave', () => { th.style.setProperty('--rx', '0deg'); th.style.setProperty('--ry', '0deg'); }); });
       if (!reduce) $$('.pfile', grid).forEach((b, i) => b.animate?.([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, delay: i * 25, easing: 'ease-out', fill: 'backwards' }));
     };
     $('nav', body).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('nav button', body).forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(b.dataset.cat); });
     render('all');
+    return () => stopPiano();
   }
   function openProject(pid, opt) {
     const p = PROJECTS.find(x => x.id === pid); if (!p) return;
     const id = 'p:' + pid;
     if (wins[id]) { wins[id].el.hidden = false; focusWin(wins[id].el); if (phone()) hideOthers(id); return; }
     const el = makeWin(id, p.name, 'doc', 480, 560, opt);
-    $('.body', el).innerHTML = `<div class="viewer"><div class="shot" style="--c:${p.c || 'var(--solid-2)'}">${p.img ? `<img src="${p.img}" alt="${esc(p.name)} screenshot">` : `<b aria-hidden="true">${p.mono}</b>`}</div><div class="pad"><h2 class="h">${esc(p.name)}</h2><p class="how">${esc(p.how)}</p><p style="margin: 10px 0 0">${esc(p.desc)}</p><div class="row" style="margin-top: 18px">${p.live ? `<a class="btn p" href="${p.live}" target="_blank" rel="noopener">${p.cat === 'games' ? 'Play' : 'Open'} live ↗</a>` : ''}${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noopener">View code</a>` : ''}${!p.live && !p.code ? '<span class="chip">Private repo · ask me for a demo</span>' : ''}</div></div></div>`;
-    wins[id] = { el, cleanup: null }; markDock();
+    $('.body', el).innerHTML = `<div class="viewer"><div class="shot" style="--c:${p.c || 'var(--solid-2)'}">${p.id === 'piano' ? '<span class="piano" aria-hidden="true"></span>' : p.img ? `<img src="${p.img}" alt="${esc(p.name)} screenshot">` : `<b aria-hidden="true">${p.mono}</b>`}</div><div class="pad"><h2 class="h">${esc(p.name)}</h2><p class="how">${esc(p.how)}</p><p style="margin: 10px 0 0">${esc(p.desc)}</p><div class="row" style="margin-top: 18px">${p.live ? `<a class="btn p" href="${p.live}" target="_blank" rel="noopener">${p.cat === 'games' ? 'Play' : 'Open'} live ↗</a>` : ''}${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noopener">View code</a>` : ''}${!p.live && !p.code ? '<span class="chip">Private repo · ask me for a demo</span>' : ''}</div></div></div>`;
+    const pv = $('.piano', el); wins[id] = { el, cleanup: pv ? playPiano(pv) : null }; markDock();
   }
 
   function photoHTML(p) { return `<div class="ph place-ph" style="--c:${p.c}"><img src="${p.src}" alt="${esc(p.cap)}"><span class="r">${esc(p.cap)}<small>photo coming soon</small></span></div>`; }
