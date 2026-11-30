@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ece6d8">
+<meta name="theme-color" content="#fbe4ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Roxanne-Mary Bell · Full stack engineer">
-<meta property="og:description" content="Pull up a chair at her retro computer to explore her projects, CV, a playable game and her travels.">
+<meta property="og:description" content="Pull up a chair at her retro computer: projects, CV, a playable game, a photo booth and her travels.">
 <meta property="og:url" content="https://roxannemarybell.com">
-<meta property="og:image" content="https://roxannemarybell.com/img/roxanne.jpg">
+<meta property="og:image" content="https://roxannemarybell.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Roxanne-Mary Bell</title>
 <meta name="description" content="Roxanne-Mary Bell, full stack engineer in Sydney. Click into the retro computer to explore her projects, CV, a playable game and her travels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +58,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
-body { margin: 0; overflow: hidden; background: #ece6d8; color: var(--ink); font: 400 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
+body { margin: 0; overflow: hidden; background: #fbe4ec; color: var(--ink); font: 400 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px dashed var(--pink); outline-offset: 3px; }
@@ -63,8 +69,8 @@ a { color: inherit; }
 .stripes i:nth-child(1) { background: var(--c1); } .stripes i:nth-child(2) { background: var(--c2); } .stripes i:nth-child(3) { background: var(--c3); } .stripes i:nth-child(4) { background: var(--c4); }
 
 /* ---------- intro (one deliberate retro-paper look in both themes) ---------- */
-.intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: radial-gradient(70% 60% at 50% 60%, #f7f3ea, #ece6d8 60%, #e2dac8); color: #16151a; transition: opacity .5s ease; }
-.intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; background-image: radial-gradient(rgba(22,21,26,0.12) 1px, transparent 1.2px); background-size: 3px 3px; mix-blend-mode: multiply; }
+.intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: radial-gradient(70% 60% at 50% 55%, #fff7fa, #fbe4ec 60%, #f5d2df); color: #16151a; transition: opacity .5s ease; }
+.intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; background-image: radial-gradient(rgba(232,50,124,0.10) 1px, transparent 1.2px); background-size: 3px 3px; mix-blend-mode: multiply; }
 .in-desktop .intro { opacity: 0; pointer-events: none; }
 .intro .bigname { position: absolute; left: 0; right: 0; top: 34%; transform: translateY(-50%); text-align: center; font: italic 400 clamp(5rem, 24vw, 26rem)/0.8 var(--f-disp); letter-spacing: -0.04em; color: #16151a; white-space: nowrap; pointer-events: none; user-select: none; }
 .intro .bigname span { color: #e8327c; font-style: normal; }
@@ -255,6 +261,25 @@ a { color: inherit; }
 .pins button[aria-pressed="true"] { background: var(--ink); color: var(--win); }
 @media (max-width: 640px) { .passport { grid-template-columns: 1fr; grid-template-rows: minmax(300px, 50vh) auto; height: auto; } .passport .gl { border-right: 0; border-bottom: 2px solid var(--line); } }
 
+/* case studies */
+.story { display: grid; gap: 14px; margin-top: 16px; }
+.story h3 { margin: 0 0 4px; font: 700 1.05rem/1.2 var(--f-pix); color: var(--pink); }
+.story p, .story ul { margin: 0; font-size: 0.93rem; }
+.story ul { padding-left: 18px; display: grid; gap: 3px; }
+.story .status { justify-self: start; }
+.story .ask { padding: 10px 12px; border: 2px dashed var(--line); font-size: 0.85rem; color: var(--muted); }
+
+/* contact form */
+.cform { display: grid; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 2px dotted var(--line); }
+.cform h3 { margin: 0; font: 700 1.15rem/1.2 var(--f-pix); }
+.cform label { display: grid; gap: 4px; font: 500 0.9rem/1.2 var(--f-pix); }
+.cform input, .cform textarea { width: 100%; padding: 8px 10px; border: 2px solid var(--line); border-radius: 4px; background: var(--win); color: var(--ink); font: 400 0.95rem/1.4 var(--f-body); box-shadow: inset 2px 2px 0 rgba(0,0,0,0.06); }
+.cform textarea { min-height: 96px; resize: vertical; }
+.cform input:focus, .cform textarea:focus { outline: 2px dashed var(--pink); outline-offset: 2px; }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cform .msg { margin: 0; font: 500 0.92rem/1.3 var(--f-pix); }
+.cform .msg.ok { color: #1f9d5c; } .cform .msg.err { color: var(--pink); }
+
 /* photo booth: a real booth using the visitor's camera */
 .pb { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 16px; padding: 14px 16px 16px; min-height: 100%; background: #b3123f; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0 14px, transparent 14px 28px); }
 .pb-cam { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -410,7 +435,7 @@ a { color: inherit; }
   <canvas id="gl" aria-hidden="true"></canvas>
   <header class="intro-top">
     <div class="who"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Roxanne-Mary Bell</span><span>Full stack engineer · Sydney</span></div>
-    <button class="skip" type="button" id="skip">Skip ahead →</button>
+    <div class="row" style="gap: 8px"><a class="skip" href="quick.html" style="text-decoration: none">Quick view</a><button class="skip" type="button" id="skip">Skip ahead →</button></div>
   </header>
   <div class="intro-foot">
     <h1 id="intro-name" class="sr">Roxanne-Mary Bell, full stack engineer in Sydney</h1>
@@ -471,6 +496,7 @@ a { color: inherit; }
   <button type="button" role="menuitem" data-open="about">About Roxanne</button>
   <button type="button" role="menuitem" data-open="settings">Settings…</button>
   <a role="menuitem" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+  <a role="menuitem" href="quick.html">Quick view (one page)</a>
   <hr>
   <button type="button" role="menuitem" data-act="tidy">Close all windows</button>
   <button type="button" role="menuitem" data-act="shutdown">Return</button>
@@ -543,6 +569,14 @@ a { color: inherit; }
       <button class="btn p" type="button" data-act="copy">Copy email</button>
       <a class="btn" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">CV ↓</a>
     </div>
+    <form class="cform" novalidate>
+      <h3>Or send a message</h3>
+      <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label>Message<textarea name="message" required maxlength="4000"></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
+      <div class="row" style="align-items: center"><button class="btn p" type="submit">Send message</button><p class="msg" role="status"></p></div>
+    </form>
   </div>
 </template>
 
@@ -561,6 +595,7 @@ a { color: inherit; }
     </div>
     <h4>Fun</h4>
     <div class="row" style="margin-top: 8px">
+      <button class="btn" type="button" data-act="sound">Sounds</button>
       <button class="btn" type="button" data-act="crt">CRT scanlines</button>
       <button class="btn" type="button" data-act="party">Party mode</button>
       <button class="btn" type="button" data-act="shutdown">Return</button>
@@ -681,6 +716,43 @@ a { color: inherit; }
   const DOCK_PHONE = ['about', 'projects', 'cv', 'mail'];
   const HOME_APPS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'gallery', 'booth', 'travel', 'fm', 'mail', 'settings', 'trash'];
 
+  // ---------- optional retro sounds (off unless turned on in Settings) ----------
+  const sfx = {
+    on: store.get('rmb-sound') === '1', ac: null,
+    ctx() { try { this.ac = this.ac || new (window.AudioContext || window.webkitAudioContext)(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } },
+    tone(freq, start, dur, vol = 0.06, type = 'square') { const ac = this.ctx(); if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + start; o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02); },
+    chime() { if (!this.on) return; [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, i * 0.09, 0.5, 0.05, 'triangle')); },
+    click() { if (!this.on) return; this.tone(1800, 0, 0.03, 0.04); this.tone(900, 0.02, 0.04, 0.03); },
+  };
+
+  // ---------- case studies for the main apps (facts from Roxanne's CV) ----------
+  const STORIES = {
+    foodwaste: { status: 'Shipped', problem: 'Restaurants and cafes throw away good food at the end of the day, while plenty of people would happily buy it at a discount.', built: ['A marketplace where venues list their surplus food and customers buy it before it goes to waste', 'Took it from a rough idea through architecture, build and launch'], tech: ['React Native app for iOS and Android', 'Firebase backend', 'JavaScript throughout'] },
+    household: { status: 'In private development', problem: 'A shared house needs one place everyone can see, and it has to stay up to date the moment anyone changes something.', built: ['A cross-platform app for everyone in the house', 'Real-time sync, so changes appear for every housemate instantly'], tech: ['React Native and Expo', 'Node.js', 'Firebase with Cloud Firestore for real-time data'] },
+    events: { status: 'Built', problem: 'Finding something to do nearby should take seconds, not a scroll through a handful of different sites.', built: ['Real-time local event discovery', 'Geolocation to show what is happening near you', 'Category filters to narrow it down'], tech: ['React Native, built mobile-first with a focus on performance', 'Firebase', 'Google Maps'] },
+  };
+  function storyHTML(st) {
+    if (!st) return '';
+    const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+    return `<div class="story"><span class="chip live status">${esc(st.status)}</span><div><h3>The problem</h3><p>${esc(st.problem)}</p></div><div><h3>What I built</h3><ul>${li(st.built)}</ul></div><div><h3>Under the hood</h3><ul>${li(st.tech)}</ul></div><p class="ask">Want a walkthrough or a demo? <button class="btn" type="button" data-open="mail" style="padding: 3px 10px">Get in touch</button></p></div>`;
+  }
+
+  // ---------- contact form (sends through FormSubmit to Roxanne's inbox) ----------
+  document.addEventListener('submit', async e => {
+    const form = e.target.closest('.cform'); if (!form) return;
+    e.preventDefault();
+    const msg = $('.msg', form), btn = $('button[type=submit]', form), data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;
+    if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message.trim()) { msg.className = 'msg err'; msg.textContent = 'Please add your name, a valid email and a message.'; return; }
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/roxannemaryb@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _subject: 'New message from roxannemarybell.com', _template: 'table', _captcha: 'false' }) });
+      if (!r.ok) throw new Error('bad status');
+      form.reset(); msg.className = 'msg ok'; msg.textContent = "Sent! I'll get back to you soon.";
+    } catch (err) { msg.className = 'msg err'; msg.textContent = "Couldn't send right now. Please email roxannemaryb@gmail.com instead."; }
+    btn.disabled = false;
+  });
+
   const toastEl = $('#toast'); let toastT;
   function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 2200); }
   function wirePhotos(scope) { $$('.ph img', scope).forEach(img => { const holder = img.closest('.ph'); const miss = () => holder.classList.add('nophoto'); img.addEventListener('error', miss); if (img.complete && !img.naturalWidth) miss(); }); }
@@ -728,6 +800,7 @@ a { color: inherit; }
     return el;
   }
   function makeWin(id, title, icon, w, h, opt) {
+    sfx.click();
     const el = document.createElement('section');
     el.className = 'win'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title); el.dataset.app = id;
     el.innerHTML = `<header class="tb"><span class="ti">${ICONS[icon] || ''}<span>${esc(title)}</span></span><div class="ctl"><button type="button" data-w="close" aria-label="Close" title="Close">${phone() ? 'Done' : '×'}</button><button type="button" data-w="min" aria-label="Minimise" title="Minimise">–</button><button type="button" data-w="max" aria-label="Maximise" title="Maximise">□</button></div></header><div class="body"></div><span class="grip" aria-hidden="true"></span>`;
@@ -811,8 +884,8 @@ a { color: inherit; }
     const p = PROJECTS.find(x => x.id === pid); if (!p) return;
     const id = 'p:' + pid;
     if (wins[id]) { wins[id].el.hidden = false; focusWin(wins[id].el); if (phone()) hideOthers(id); return; }
-    const el = makeWin(id, p.name, 'doc', 480, 560, opt);
-    $('.body', el).innerHTML = `<div class="viewer"><div class="shot" style="--c:${p.c || 'var(--solid-2)'}">${p.id === 'piano' ? '<span class="piano" aria-hidden="true"></span>' : p.img ? `<img src="${p.img}" alt="${esc(p.name)} screenshot">` : `<b aria-hidden="true">${p.mono}</b>`}</div><div class="pad"><h2 class="h">${esc(p.name)}</h2><p class="how">${esc(p.how)}</p><p style="margin: 10px 0 0">${esc(p.desc)}</p><div class="row" style="margin-top: 18px">${p.live ? `<a class="btn p" href="${p.live}" target="_blank" rel="noopener">${p.cat === 'games' ? 'Play' : 'Open'} live ↗</a>` : ''}${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noopener">View code</a>` : ''}${!p.live && !p.code ? '<span class="chip">Private repo · ask me for a demo</span>' : ''}</div></div></div>`;
+    const el = makeWin(id, p.name, 'doc', STORIES[pid] ? 540 : 480, STORIES[pid] ? 680 : 560, opt);
+    $('.body', el).innerHTML = `<div class="viewer"><div class="shot" style="--c:${p.c || 'var(--solid-2)'}">${p.id === 'piano' ? '<span class="piano" aria-hidden="true"></span>' : p.img ? `<img src="${p.img}" alt="${esc(p.name)} screenshot">` : `<b aria-hidden="true">${p.mono}</b>`}</div><div class="pad"><h2 class="h">${esc(p.name)}</h2><p class="how">${esc(p.how)}</p><p style="margin: 10px 0 0">${esc(p.desc)}</p><div class="row" style="margin-top: 18px">${p.live ? `<a class="btn p" href="${p.live}" target="_blank" rel="noopener">${p.cat === 'games' ? 'Play' : 'Open'} live ↗</a>` : ''}${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noopener">View code</a>` : ''}${!p.live && !p.code && !STORIES[pid] ? '<span class="chip">Private repo · ask me for a demo</span>' : ''}</div>${storyHTML(STORIES[pid])}</div></div>`;
     const pv = $('.piano', el); wins[id] = { el, cleanup: pv ? playPiano(pv) : null }; markDock();
   }
 
@@ -1166,6 +1239,7 @@ a { color: inherit; }
   }
   const actions = {
     copy() { const text = 'roxannemaryb@gmail.com'; const fb = () => { const el = $('#email'); if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Selected. Press Ctrl+C or ⌘C'); }; try { navigator.clipboard.writeText(text).then(() => toast('Email copied'), fb); } catch (e) { fb(); } },
+    sound() { sfx.on = !sfx.on; store.set('rmb-sound', sfx.on ? '1' : '0'); toast(sfx.on ? 'Sounds on' : 'Sounds off'); if (sfx.on) sfx.chime(); },
     crt() { const on = document.body.classList.toggle('crt'); store.set('rmb-crt', on ? '1' : '0'); toast(on ? 'Scanlines on' : 'Scanlines off'); },
     party() { const on = document.body.classList.toggle('party'); toast(on ? '🎉 Party mode on' : 'Party mode off'); },
     tidy() { Object.keys(wins).forEach(closeWin); },
@@ -1221,6 +1295,7 @@ a { color: inherit; }
     const os = $('#os'); os.classList.remove('crt-off', 'crt-on'); void os.offsetWidth; if (!reduce) os.classList.add('crt-on');
     document.body.classList.add('in-desktop');
     $('#intro').setAttribute('aria-hidden', 'true');
+    sfx.chime();
     const first = !entered; entered = true;
     if (first) layoutDesk();
     const W = desktop.clientWidth, H = desktop.clientHeight;
@@ -1315,16 +1390,16 @@ a { color: inherit; }
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(42, 1, 0.05, 100);
       LOOK = new THREE.Vector3(0, 1.55, 0); EYE = new THREE.Vector3(0, EYE_Y, eyeZ);
-      scene.add(new THREE.HemisphereLight(0xfff1dc, 0xa68a66, 0.7));
+      scene.add(new THREE.HemisphereLight(0xfff4f7, 0xd9b8c6, 0.7));
       const key = new THREE.DirectionalLight(0xfff3e2, 0.6); key.position.set(5, 8, 4); scene.add(key);
       const lampLight = new THREE.PointLight(0xffc98a, 0.9, 9, 2); lampLight.position.set(-3.1, 2.4, 0.3); scene.add(lampLight);
       const rim = new THREE.DirectionalLight(0xffc9dd, 0.35); rim.position.set(-6, 3, -2); scene.add(rim);
       const M = (color, rough = 0.65, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
       const plastic = M(0xd9cba9, 0.66), plastic2 = M(0xc7b893, 0.72), dark = M(0x1a1918, 0.4, 0.1);
       // desk
-      const desk = new THREE.Mesh(new THREE.BoxGeometry(13, 0.3, 6.6), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55 }));
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(13, 0.3, 6.6), new THREE.MeshStandardMaterial({ color: 0xf6f3f1, roughness: 0.45 }));
       desk.position.set(0, -0.15, 0.4); scene.add(desk);
-      const deskEdge = new THREE.Mesh(new THREE.BoxGeometry(13, 0.06, 0.06), M(0x8a5e3a, 0.5)); deskEdge.position.set(0, -0.03, 3.7); scene.add(deskEdge);
+      const deskEdge = new THREE.Mesh(new THREE.BoxGeometry(13, 0.06, 0.06), M(0xe3dcdc, 0.5)); deskEdge.position.set(0, -0.03, 3.7); scene.add(deskEdge);
       rig = new THREE.Group(); scene.add(rig);
       const comp = new THREE.Group(); rig.add(comp);
       const BW = 2.6, BH = 3.0, BD = 2.3;
@@ -1392,7 +1467,7 @@ a { color: inherit; }
       const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.76), photoMat); photo.rotation.x = -Math.PI / 2; photo.position.set(0, 0.008, -0.08); polaroid.add(photo);
       new THREE.TextureLoader().load('img/roxanne-square.jpg', tx => { tx.encoding = THREE.sRGBEncoding; photoMat.map = tx; photoMat.color.set(0xffffff); photoMat.needsUpdate = true; draw(); }, undefined, () => {});
       // soft shadow under computer
-      const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 4.5), new THREE.MeshBasicMaterial({ map: radial('rgba(60,35,15,0.45)'), transparent: true, depthWrite: false }));
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 4.5), new THREE.MeshBasicMaterial({ map: radial('rgba(90,40,70,0.28)'), transparent: true, depthWrite: false }));
       sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.004, -0.9); rig.add(sh);
       cv.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; lastMove = performance.now(); });
       cv.addEventListener('click', open);
