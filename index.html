@@ -681,7 +681,7 @@ a { color: inherit; }
     { id: 'past2', cat: 'past', name: 'Portfolio v2: particle name', how: 'version 2 · particles · command menu', desc: 'My name drawn in particles you can push around or smash with a click, plus a command menu and project filters.', img: 'img/past-v2.webp', live: 'versions/v2/' },
     { id: 'past1', cat: 'past', name: 'Portfolio v1: the first redesign', how: 'version 1 · Perlin noise field', desc: 'Big type over a field of Perlin-noise lines that bend as your cursor moves through them, with a project grid and a sketchbook.', img: 'img/past-v1.webp', live: 'versions/v1/' },
   ];
-  const CATS = [['featured', 'Featured'], ['all', 'All'], ['apps', 'Apps'], ['games', 'Games'], ['art', 'Playground'], ['data', 'Data'], ['web', 'Websites'], ['past', 'Past portfolios']];
+  const CATS = [['all', 'All'], ['apps', 'Apps'], ['games', 'Games'], ['art', 'Playground'], ['data', 'Data'], ['web', 'Websites'], ['past', 'Past portfolios']];
   const PLACES = [
     { id: 'sydney', name: 'Sydney', country: 'Australia', lat: -33.87, lon: 151.21, home: true, post: 'Home base', blurb: 'Where I live and code. Ocean pools, coastal walks and the harbour on a good day.' },
     { id: 'vietnam', name: 'Vietnam', country: 'Vietnam', lat: 16.05, lon: 108.2, post: 'Basket boats and the Ha Giang Loop', blurb: 'One of my favourite trips: riding the Ha Giang Loop up north and basket boats on the river. The photos are in the Gallery.' },
@@ -878,11 +878,11 @@ a { color: inherit; }
   }
   let stopPiano = () => {};
   function buildProjects(body) {
-    body.innerHTML = `<div class="side"><nav aria-label="Folders">${CATS.map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0}">${l}<span class="n">${k === 'all' ? PROJECTS.length : PROJECTS.filter(p => k === 'featured' ? p.feat : p.cat === k).length}</span></button>`).join('')}</nav><div class="grid"></div></div>`;
+    body.innerHTML = `<div class="side"><nav aria-label="Folders">${CATS.map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0}">${l}<span class="n">${k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === k).length}</span></button>`).join('')}</nav><div class="grid"></div></div>`;
     const grid = $('.grid', body);
     const render = cat => {
       stopPiano();
-      grid.innerHTML = PROJECTS.filter(p => cat === 'all' || (cat === 'featured' ? p.feat : p.cat === cat)).map((p, i) => `<button class="pfile" type="button" data-open="p:${p.id}"><span class="th" style="--c:${p.c || 'var(--solid-2)'}; --d:${(-i * 1.3).toFixed(1)}s">${p.id === 'piano' ? '<span class="piano" aria-hidden="true"></span>' : p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<b aria-hidden="true">${p.mono}</b>`}</span><strong>${esc(p.name)}</strong><small>${esc(p.how.split(' · ')[0])}</small></button>`).join('');
+      grid.innerHTML = (cat === 'all' ? [...PROJECTS.filter(p => p.feat), ...PROJECTS.filter(p => !p.feat)] : PROJECTS.filter(p => p.cat === cat)).map((p, i) => `<button class="pfile" type="button" data-open="p:${p.id}"><span class="th" style="--c:${p.c || 'var(--solid-2)'}; --d:${(-i * 1.3).toFixed(1)}s">${p.id === 'piano' ? '<span class="piano" aria-hidden="true"></span>' : p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<b aria-hidden="true">${p.mono}</b>`}</span><strong>${esc(p.name)}</strong><small>${esc(p.how.split(' · ')[0])}</small></button>`).join('');
       const pn = $('.piano', grid); if (pn) stopPiano = playPiano(pn);
       if (fine && !reduce) $$('.pfile', grid).forEach(b => { const th = $('.th', b);
         b.addEventListener('pointermove', e => { const r = th.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; th.style.setProperty('--ry', ((x - 0.5) * 18).toFixed(1) + 'deg'); th.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(1) + 'deg'); th.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); th.style.setProperty('--gy', (y * 100).toFixed(0) + '%'); });
@@ -890,7 +890,7 @@ a { color: inherit; }
       if (!reduce) $$('.pfile', grid).forEach((b, i) => b.animate?.([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, delay: i * 25, easing: 'ease-out', fill: 'backwards' }));
     };
     $('nav', body).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('nav button', body).forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(b.dataset.cat); });
-    render('featured');
+    render('all');
     return () => stopPiano();
   }
   function openProject(pid, opt) {
