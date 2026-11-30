@@ -213,6 +213,8 @@ a { color: inherit; }
 .about dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 14px 0 0; font-size: 0.92rem; }
 .about dt { font: 500 0.9rem/1.5 var(--f-pix); color: var(--muted); }
 .about dd { margin: 0; }
+.about dd.links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.about dd.links a { color: var(--ink); font-weight: 600; text-decoration: underline 2px; text-decoration-color: var(--pink); text-underline-offset: 3px; }
 @media (max-width: 560px) { .about { grid-template-columns: 1fr; } .about .ph { max-width: 220px; } }
 
 .side { display: grid; grid-template-columns: 160px minmax(0, 1fr); min-height: 100%; }
@@ -524,6 +526,7 @@ a { color: inherit; }
         <dt>Since</dt><dd>2022, freelance, building apps for clients and myself</dd>
         <dt>Studied</dt><dd>BSc Computer Science, University of London · Sir John's Scholarship</dd>
         <dt>Off duty</dt><dd>Travel (33 countries and counting) and photos. Open Passport or the Gallery.</dd>
+        <dt>Find me</dt><dd class="links"><a href="https://github.com/roxanne007" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/roxanne-mary-bell-a0893013a" target="_blank" rel="noopener">LinkedIn ↗</a></dd>
         <dt>Status</dt><dd><span class="chip live">Open to full stack and frontend roles</span></dd>
       </dl>
       <div class="row" style="margin-top: 18px">
@@ -709,7 +712,7 @@ a { color: inherit; }
   ].map(p => ({ c: '#ebe6d9', ...p }));
 
   const APPS = {
-    about: { title: 'About Roxanne', icon: 'user', color: G('#ff7aa8', '#e8327c'), w: 640, h: 540, tpl: 'tpl-about' },
+    about: { title: 'About Roxanne', icon: 'user', color: G('#ff7aa8', '#e8327c'), w: 640, h: 572, tpl: 'tpl-about' },
     projects: { title: 'Projects', icon: 'folder', color: G('#ffcf6b', '#f0a52b'), w: 720, h: 500, build: buildProjects },
     cv: { title: 'CV.pdf', icon: 'doc', color: G('#9aa4b8', '#6b7488'), w: 540, h: 540, tpl: 'tpl-cv' },
     terminal: { title: 'Terminal', icon: 'term', color: G('#9be7b4', '#24202e'), w: 600, h: 370, build: buildTerminal },
