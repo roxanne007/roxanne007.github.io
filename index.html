@@ -298,7 +298,7 @@ a { color: inherit; }
 .gal-item .ph { aspect-ratio: 1; border: 1.5px solid #16151a; }
 .gal-item .ph .r { font-size: 1.3rem; }
 .gal-view { display: flex; flex-direction: column; gap: 12px; height: 100%; }
-.gal-big { position: relative; flex: 1; min-height: 240px; border: 2px solid var(--line); background: #111; box-shadow: 3px 3px 0 var(--shadow); overflow: hidden; }
+.gal-big { position: relative; flex: 1; min-height: min(68vh, 560px); border: 2px solid var(--line); background: #111; box-shadow: 3px 3px 0 var(--shadow); overflow: hidden; }
 .gal-big .ph { position: absolute; inset: 0; background-color: #111; }
 .gal-big .ph img { object-fit: contain; object-position: 50% 50%; }
 .gal-big .ph.nophoto { background: var(--c); }
@@ -639,17 +639,31 @@ a { color: inherit; }
     { id: 'phuket', name: 'Phuket', country: 'Thailand', lat: 7.88, lon: 98.39, post: 'Island time', blurb: 'Beaches, long-tail boats and very good mango sticky rice.' },
     { id: 'kgari', name: "K'gari", country: 'Australia', lat: -25.24, lon: 153.13, post: "The world's largest sand island", blurb: 'Sand tracks, freshwater lakes and dingoes.' },
     { id: 'london', name: 'London', country: 'United Kingdom', lat: 51.5, lon: -0.12, post: 'Red phone boxes', blurb: 'Long walks, big museums and the classic Big Ben photo.' },
-    { id: 'munich', name: 'Munich', country: 'Germany', lat: 48.14, lon: 11.58, post: 'Matchday', blurb: 'Watching Bayern Munich at the Allianz Arena.' },
+    { id: 'munich', name: 'Munich', country: 'Germany', lat: 48.14, lon: 11.58, post: 'Matchday', blurb: 'Watching Bayern Munich at the Allianz Arena, plus a very big beer.' },
+    { id: 'santorini', name: 'Santorini', country: 'Greece', lat: 36.46, lon: 25.38, post: 'Blue domes', blurb: 'White walls, blue domes and the best sunset of the trip.' },
+    { id: 'greatwall', name: 'Great Wall', country: 'China', lat: 40.43, lon: 116.57, post: 'A lot of stairs', blurb: 'Walking the Great Wall through the mountains outside Beijing.' },
   ];
   // Gallery: drop photos into img/travel/ with these names and they appear automatically.
   const PHOTOS = [
-    { src: 'img/roxanne.jpg', cap: 'roxanne.jpg', c: '#e9e3ef' },
-    { src: 'img/travel/vietnam-boat.jpg', cap: 'Vietnam', c: '#fff0c9' },
-    { src: 'img/travel/kangaroo.jpg', cap: 'Australia', c: '#d7f5e3' },
-    { src: 'img/travel/mountains.jpg', cap: 'Vietnam, up north', c: '#d9efff' },
-    { src: 'img/travel/ski.jpg', cap: 'Ski season', c: '#ffe0ec' },
-    { src: 'img/travel/winter.jpg', cap: 'Winter in Europe', c: '#ffe2d1' },
-  ];
+    { src: 'img/travel/sydney.jpg', thumb: 'img/travel/thumb/sydney.jpg', cap: 'Sydney Harbour' },
+    { src: 'img/travel/great-wall.jpg', thumb: 'img/travel/thumb/great-wall.jpg', cap: 'Great Wall of China' },
+    { src: 'img/travel/santorini.jpg', thumb: 'img/travel/thumb/santorini.jpg', cap: 'Santorini' },
+    { src: 'img/travel/london.jpg', thumb: 'img/travel/thumb/london.jpg', cap: 'London' },
+    { src: 'img/travel/vietnam-boat.jpg', thumb: 'img/travel/thumb/vietnam-boat.jpg', cap: 'Vietnam' },
+    { src: 'img/travel/munich.jpg', thumb: 'img/travel/thumb/munich.jpg', cap: 'Munich' },
+    { src: 'img/travel/mountains.jpg', thumb: 'img/travel/thumb/mountains.jpg', cap: 'Vietnam, up north' },
+    { src: 'img/travel/duck.jpg', thumb: 'img/travel/thumb/duck.jpg', cap: 'Making friends' },
+    { src: 'img/travel/ski.jpg', thumb: 'img/travel/thumb/ski.jpg', cap: 'Ski season' },
+    { src: 'img/travel/kangaroo.jpg', thumb: 'img/travel/thumb/kangaroo.jpg', cap: 'Australia' },
+    { src: 'img/travel/winter.jpg', thumb: 'img/travel/thumb/winter.jpg', cap: 'Winter in Europe' },
+    { src: 'img/travel/carnival.jpg', thumb: 'img/travel/thumb/carnival.jpg', cap: 'Carnival' },
+    { src: 'img/travel/boat.jpg', thumb: 'img/travel/thumb/boat.jpg', cap: 'Island hopping' },
+    { src: 'img/travel/beach.jpg', thumb: 'img/travel/thumb/beach.jpg', cap: 'Beach days' },
+    { src: 'img/travel/surf.jpg', thumb: 'img/travel/thumb/surf.jpg', cap: 'Surf trip' },
+    { src: 'img/travel/street-art.jpg', thumb: 'img/travel/thumb/street-art.jpg', cap: 'Street art' },
+    { src: 'img/travel/doorway.jpg', thumb: 'img/travel/thumb/doorway.jpg', cap: 'Golden hour' },
+    { src: 'img/travel/misty.jpg', thumb: 'img/travel/thumb/misty.jpg', cap: 'Mountain air' },
+  ].map(p => ({ c: '#ebe6d9', ...p }));
 
   const APPS = {
     about: { title: 'About Roxanne', icon: 'user', color: G('#ff7aa8', '#e8327c'), w: 640, h: 460, tpl: 'tpl-about' },
@@ -809,7 +823,7 @@ a { color: inherit; }
 
   function buildGallery(body) {
     const tilts = [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2];
-    body.innerHTML = `<div class="gal"><div class="gal-grid">${PHOTOS.map((p, i) => `<button class="gal-item" type="button" data-i="${i}" style="--r:${tilts[i % tilts.length]}deg">${photoHTML(p)}<span>${esc(p.cap)}</span></button>`).join('')}</div><div class="gal-view" hidden><div class="gal-nav"><button class="btn" type="button" data-g="back">← All photos</button><span class="gal-cap" aria-live="polite"></span><span class="row"><button class="btn" type="button" data-g="-1" aria-label="Previous photo">‹</button><button class="btn" type="button" data-g="1" aria-label="Next photo">›</button></span></div><div class="gal-big"></div></div></div>`;
+    body.innerHTML = `<div class="gal"><div class="gal-grid">${PHOTOS.map((p, i) => `<button class="gal-item" type="button" data-i="${i}" style="--r:${tilts[i % tilts.length]}deg">${photoHTML({ ...p, src: p.thumb || p.src })}<span>${esc(p.cap)}</span></button>`).join('')}</div><div class="gal-view" hidden><div class="gal-nav"><button class="btn" type="button" data-g="back">← All photos</button><span class="gal-cap" aria-live="polite"></span><span class="row"><button class="btn" type="button" data-g="-1" aria-label="Previous photo">‹</button><button class="btn" type="button" data-g="1" aria-label="Next photo">›</button></span></div><div class="gal-big"></div></div></div>`;
     const grid = $('.gal-grid', body), view = $('.gal-view', body), big = $('.gal-big', body), cap = $('.gal-cap', body);
     let idx = 0;
     wirePhotos(grid);
@@ -1379,7 +1393,7 @@ a { color: inherit; }
       const pf = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.012, 1.05), M(0xffffff, 0.8)); polaroid.add(pf);
       const photoMat = new THREE.MeshBasicMaterial({ color: 0xcfc6b4 });
       const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.76), photoMat); photo.rotation.x = -Math.PI / 2; photo.position.set(0, 0.008, -0.08); polaroid.add(photo);
-      new THREE.TextureLoader().load('img/roxanne.jpg', tx => { tx.encoding = THREE.sRGBEncoding; photoMat.map = tx; photoMat.color.set(0xffffff); photoMat.needsUpdate = true; draw(); }, undefined, () => {});
+      new THREE.TextureLoader().load('img/roxanne-square.jpg', tx => { tx.encoding = THREE.sRGBEncoding; photoMat.map = tx; photoMat.color.set(0xffffff); photoMat.needsUpdate = true; draw(); }, undefined, () => {});
       // soft shadow under computer
       const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 4.5), new THREE.MeshBasicMaterial({ map: radial('rgba(60,35,15,0.45)'), transparent: true, depthWrite: false }));
       sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.004, -0.9); rig.add(sh);
