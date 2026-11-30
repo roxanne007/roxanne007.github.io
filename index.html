@@ -77,7 +77,8 @@ a { color: inherit; }
 .skip:hover { background: #16151a; color: #f7f4ec; }
 .intro-foot { position: absolute; z-index: 3; left: var(--gl); right: var(--gr); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; pointer-events: none; }
 .intro-foot > * { pointer-events: auto; }
-.intro-foot > div { background: #f7f4ec; border: 2px solid #16151a; border-radius: 6px; box-shadow: 4px 4px 0 #16151a; padding: 12px 16px; }
+.sr-focus:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; box-shadow: none; }
+.intro-foot { justify-content: center; }
 .intro-foot h1 { margin: 0; font: 400 clamp(1.6rem, 3.2vw, 2.4rem)/1 var(--f-disp); }
 .intro-foot p { margin: 6px 0 0; max-width: 34ch; color: #5f5a66; font-size: 0.92rem; }
 @media (max-width: 760px) { .intro-foot > div { padding: 10px 12px; } .intro-foot h1 { font-size: 1.4rem; } .intro-foot p { font-size: 0.85rem; } }
@@ -387,8 +388,8 @@ a { color: inherit; }
     <button class="skip" type="button" id="skip">Skip ahead →</button>
   </header>
   <div class="intro-foot">
-    <div><h1 id="intro-name">Roxanne-Mary Bell</h1><p>I build web and mobile products with React, React Native, Node.js and Firebase.</p></div>
-    <button class="cta" type="button" id="open"><i aria-hidden="true"></i><span>Click the screen to lean in</span></button>
+    <h1 id="intro-name" class="sr">Roxanne-Mary Bell, full stack engineer in Sydney</h1>
+    <button class="cta sr-focus" type="button" id="open"><i aria-hidden="true"></i><span>Click here to start</span></button>
   </div>
 </section>
 
@@ -1110,7 +1111,7 @@ a { color: inherit; }
   // ---------- 3D first-person desk intro ----------
   const intro = (() => {
     const cv = $('#gl'), loading = $('#loading');
-    let renderer, scene, camera, rig, screen, steam = [], raf, alive = false, state = 'idle', mx = 0, my = 0, hx = 0, hy = 0, t = 0, anim = null, eyeZ = 6.4;
+    let promptMesh, cursorMesh, mouseObj, lastMove = 0, cx = 0.15, cy = -0.1, renderer, scene, camera, rig, screen, steam = [], raf, alive = false, state = 'idle', mx = 0, my = 0, hx = 0, hy = 0, t = 0, anim = null, eyeZ = 6.4;
     const SW = 1.86, SH = 1.42, EYE_Y = 3.05;
     let LOOK, EYE;
     function ok() { if (!window.THREE) return false; try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
@@ -1158,14 +1159,29 @@ a { color: inherit; }
       g.fillStyle = '#16151a'; g.fillRect(wx, wy + 40, ww, 3); for (let y = wy + 10; y < wy + 32; y += 5) g.fillRect(wx + 12, y, ww - 120, 2);
       g.fillStyle = '#f7f4ec'; g.fillRect(wx + ww / 2 - 80, wy + 6, 160, 30); g.fillStyle = '#16151a'; g.textAlign = 'center'; g.font = '700 24px "Pixelify Sans", monospace'; g.fillText('Welcome', wx + ww / 2, wy + 22);
       g.fillStyle = '#e8327c'; g.fillRect(wx + ww - 34, wy + 10, 22, 20); g.strokeRect(wx + ww - 34, wy + 10, 22, 20);
-      g.fillStyle = '#16151a'; g.font = '700 64px "Pixelify Sans", monospace'; g.fillText('Roxanne-Mary Bell', wx + ww / 2, wy + 140);
-      g.font = '500 30px "Pixelify Sans", monospace'; g.fillStyle = '#5f5a66'; g.fillText('full stack engineer · Sydney', wx + ww / 2, wy + 205);
-      g.fillStyle = '#e8327c'; g.font = '700 32px "Pixelify Sans", monospace'; g.fillText('> click to lean in_', wx + ww / 2, wy + 290);
+      g.fillStyle = '#16151a'; g.font = '700 56px "Pixelify Sans", monospace'; g.fillText('Roxanne-Mary Bell', wx + ww / 2, wy + 112);
+      g.font = '500 28px "Pixelify Sans", monospace'; g.fillStyle = '#5f5a66'; g.fillText('full stack engineer · Sydney', wx + ww / 2, wy + 166);
       ['#f39b2f', '#9aa4b8', '#9be7b4'].forEach((col, i) => { const ix = 900, iy = 90 + i * 110; g.fillStyle = '#16151a'; g.fillRect(ix + 4, iy + 4, 64, 64); g.fillStyle = col; g.fillRect(ix, iy, 64, 64); g.strokeRect(ix, iy, 64, 64); });
       g.textAlign = 'left';
       g.fillStyle = 'rgba(0,0,0,0.08)'; for (let y = 0; y < 784; y += 3) g.fillRect(0, y, 1024, 1);
       const v = g.createRadialGradient(512, 392, 260, 512, 392, 640); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = v; g.fillRect(0, 0, 1024, 784);
       return tex(c);
+    }
+    function promptTexture() {
+      const [c, g] = canvas(1024, 256);
+      g.fillStyle = '#16151a'; g.fillRect(14, 14, 996, 228);
+      g.fillStyle = '#e8327c'; g.fillRect(0, 0, 996, 228);
+      g.strokeStyle = '#16151a'; g.lineWidth = 6; g.strokeRect(3, 3, 990, 222);
+      g.fillStyle = '#ffffff'; g.font = '700 96px "Pixelify Sans", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('▶ CLICK HERE', 498, 80); g.font = '700 64px "Pixelify Sans", monospace'; g.fillText('TO START', 498, 168);
+      return tex(c);
+    }
+    function cursorTexture() {
+      const [c, g] = canvas(64, 64);
+      g.imageSmoothingEnabled = false;
+      const px = ['X', 'XX', 'XWX', 'XWWX', 'XWWWX', 'XWWWWX', 'XWWWWWX', 'XWWWWWWX', 'XWWWWXXXX', 'XWWXWX', 'XWX XWX', 'XX  XWX', 'X    XWX', '     XWX', '      XX'];
+      px.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') g.fillStyle = '#16151a'; else if (ch === 'W') g.fillStyle = '#ffffff'; else return; g.fillRect(x * 4, y * 4, 4, 4); }));
+      const t = tex(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; return t;
     }
     function radial(col) { const [c, g] = canvas(128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
     function build() {
@@ -1198,6 +1214,10 @@ a { color: inherit; }
       sg.computeVertexNormals();
       screen = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: screenTexture(), toneMapped: false }));
       screen.position.set(0, 2.05, 0.07); comp.add(screen);
+      promptMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.375), new THREE.MeshBasicMaterial({ map: promptTexture(), transparent: true, toneMapped: false }));
+      promptMesh.position.set(0, 1.72, 0.132); comp.add(promptMesh);
+      cursorMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.17), new THREE.MeshBasicMaterial({ map: cursorTexture(), transparent: true, toneMapped: false }));
+      cursorMesh.position.set(0.3, 1.9, 0.136); cursorMesh.renderOrder = 2; comp.add(cursorMesh);
       const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.4), new THREE.MeshBasicMaterial({ map: radial('rgba(143,160,212,0.35)'), transparent: true, depthWrite: false })); glow.position.set(0, 2.05, 0.05); glow.renderOrder = -1; comp.add(glow);
       const glare = new THREE.Mesh(new THREE.PlaneGeometry(SW * 0.9, SH * 0.45), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, depthWrite: false }));
       glare.position.set(-0.15, 2.4, 0.135); glare.rotation.z = 0.12; comp.add(glare);
@@ -1212,7 +1232,7 @@ a { color: inherit; }
       kbBody.geometry.rotateX(-Math.PI / 2); kb.add(kbBody);
       const keys = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.9), new THREE.MeshStandardMaterial({ map: keysTexture(), roughness: 0.6 })); keys.rotation.x = -Math.PI / 2; keys.position.y = 0.125; kb.add(keys);
       const mouse = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.34, 0.52, 0.1), { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3 }), plastic);
-      mouse.geometry.rotateX(-Math.PI / 2); mouse.position.set(1.85, 0, 1.45); mouse.rotation.y = -0.15; rig.add(mouse);
+      mouse.geometry.rotateX(-Math.PI / 2); mouse.position.set(1.85, 0, 1.45); mouse.rotation.y = -0.15; rig.add(mouse); mouseObj = mouse;
       const pad = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.8), M(0xe8327c, 0.9)); pad.position.set(1.85, 0.01, 1.45); pad.rotation.y = -0.1; rig.add(pad);
       // mug + steam
       const mugMat = M(0xf7f4ec, 0.35);
@@ -1249,7 +1269,7 @@ a { color: inherit; }
       // soft shadow under computer
       const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 4.5), new THREE.MeshBasicMaterial({ map: radial('rgba(60,35,15,0.45)'), transparent: true, depthWrite: false }));
       sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.004, -0.9); rig.add(sh);
-      cv.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
+      cv.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; lastMove = performance.now(); });
       cv.addEventListener('click', open);
       addEventListener('wheel', e => { if (state === 'idle' && e.deltaY > 12 && !document.body.classList.contains('in-desktop')) open(); }, { passive: true });
       new ResizeObserver(size).observe(cv);
@@ -1271,6 +1291,13 @@ a { color: inherit; }
     function animProps() {
       steam.forEach(s => { const p = (s.userData.p + t * 0.18) % 1; s.position.set(-2.35 + Math.sin(p * 9 + s.userData.p * 20) * 0.08, 0.55 + p * 1.1, 1.1); s.scale.setScalar(0.6 + p * 1.2); s.material.opacity = Math.sin(p * Math.PI) * 0.5; s.quaternion.copy(camera.quaternion); });
       screen.material.color.setScalar(0.95 + Math.random() * 0.05);
+      promptMesh.visible = state !== 'idle' || Math.floor(t * 1.8) % 2 === 0;
+      const idle = performance.now() - lastMove > 2500;
+      const tx = idle ? Math.sin(t * 0.6) * 0.55 : mx, ty = idle ? Math.sin(t * 0.9) * 0.45 : my;
+      cx = lerp(cx, tx, 0.12); cy = lerp(cy, ty, 0.12);
+      cursorMesh.position.x = Math.max(-0.88, Math.min(0.86, cx * 0.9));
+      cursorMesh.position.y = Math.max(1.4, Math.min(2.7, 2.05 - cy * 0.68 - 0.05));
+      mouseObj.position.x = 1.85 + cx * 0.28; mouseObj.position.z = 1.45 + cy * 0.24; mouseObj.rotation.y = -0.15 + cx * 0.08;
     }
     function loop() {
       if (!alive) return;
@@ -1322,9 +1349,9 @@ a { color: inherit; }
       $('#open').addEventListener('click', open);
       $('#skip').addEventListener('click', () => { state = 'inside'; stop(); enterDesktop(); });
       addEventListener('keydown', e => { if (e.key === 'Enter' && state === 'idle' && !document.body.classList.contains('in-desktop') && document.activeElement === document.body) open(); });
-      if (!ok()) { loading.textContent = ''; $('#open').lastChild.textContent = 'Start the portfolio'; return; }
-      try { build(); loading.hidden = true; } catch (err) { console.error(err); loading.textContent = ''; renderer = null; return; }
-      (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px "Pixelify Sans"'), document.fonts.load('500 30px "Pixelify Sans"')]) : Promise.resolve()).catch(() => {}).then(() => { if (screen) { screen.material.map = screenTexture(); screen.material.needsUpdate = true; draw(); } });
+      if (!ok()) { loading.textContent = ''; $('#open').classList.remove('sr-focus'); return; }
+      try { build(); loading.hidden = true; } catch (err) { console.error(err); loading.textContent = ''; renderer = null; $('#open').classList.remove('sr-focus'); return; }
+      (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px "Pixelify Sans"'), document.fonts.load('500 30px "Pixelify Sans"')]) : Promise.resolve()).catch(() => {}).then(() => { if (screen) { screen.material.map = screenTexture(); screen.material.needsUpdate = true; promptMesh.material.map = promptTexture(); promptMesh.material.needsUpdate = true; draw(); } });
       start();
     }
     return { init, back, open };
