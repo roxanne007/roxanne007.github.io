@@ -406,7 +406,7 @@ a { color: inherit; }
       <span class="status"><i aria-hidden="true"></i>Open to full stack roles</span>
       <a class="cvlink" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">CV ↓</a>
       <button class="srch" id="spot-open" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button class="power" type="button" data-act="shutdown" title="Lean back from the computer"><span aria-hidden="true">↩</span> Lean back</button>
+      <button class="power" type="button" data-act="shutdown" title="Return to the desk"><span aria-hidden="true">↩</span> Return</button>
       <span class="clock" id="clock">Sydney</span>
     </div>
   </header>
@@ -448,7 +448,7 @@ a { color: inherit; }
   <a role="menuitem" href="cv/Roxanne-Mary-Bell-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
   <hr>
   <button type="button" role="menuitem" data-act="tidy">Close all windows</button>
-  <button type="button" role="menuitem" data-act="shutdown">Lean back</button>
+  <button type="button" role="menuitem" data-act="shutdown">Return</button>
 </div>
 <div class="spot-bg" id="spot" hidden>
   <div class="spot" role="dialog" aria-modal="true" aria-label="Search">
@@ -538,7 +538,7 @@ a { color: inherit; }
     <div class="row" style="margin-top: 8px">
       <button class="btn" type="button" data-act="crt">CRT scanlines</button>
       <button class="btn" type="button" data-act="party">Party mode</button>
-      <button class="btn" type="button" data-act="shutdown">Lean back</button>
+      <button class="btn" type="button" data-act="shutdown">Return</button>
     </div>
   </div>
 </template>
@@ -1291,9 +1291,8 @@ a { color: inherit; }
     function animProps() {
       steam.forEach(s => { const p = (s.userData.p + t * 0.18) % 1; s.position.set(-2.35 + Math.sin(p * 9 + s.userData.p * 20) * 0.08, 0.55 + p * 1.1, 1.1); s.scale.setScalar(0.6 + p * 1.2); s.material.opacity = Math.sin(p * Math.PI) * 0.5; s.quaternion.copy(camera.quaternion); });
       screen.material.color.setScalar(0.95 + Math.random() * 0.05);
-      promptMesh.visible = state !== 'idle' || Math.floor(t * 1.8) % 2 === 0;
-      const idle = performance.now() - lastMove > 2500;
-      const tx = idle ? Math.sin(t * 0.6) * 0.55 : mx, ty = idle ? Math.sin(t * 0.9) * 0.45 : my;
+      promptMesh.visible = state !== 'idle' || Math.floor(t * 0.75) % 2 === 0;
+      const tx = lastMove ? mx : 0.15, ty = lastMove ? my : -0.1;
       cx = lerp(cx, tx, 0.12); cy = lerp(cy, ty, 0.12);
       cursorMesh.position.x = Math.max(-0.88, Math.min(0.86, cx * 0.9));
       cursorMesh.position.y = Math.max(1.4, Math.min(2.7, 2.05 - cy * 0.68 - 0.05));
