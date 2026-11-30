@@ -622,15 +622,15 @@ a { color: inherit; }
     { id: 'turntable', cat: 'apps', name: 'Music Turntable', how: 'C++ · JUCE · JavaScript · WaveSurfer.js', desc: 'Dual DJ decks with waveforms, looping, cue, pitch and a crossfader. Built as a JUCE C++ desktop app, then ported to the browser.', mono: '🎧', c: G('#e8e0ff', '#c9b8ff'), live: 'https://roxanne007.github.io/Music-Turntable/', code: 'https://github.com/roxanne007/Music-Turntable' },
     { id: 'tradingbot', cat: 'apps', name: 'Algorithmic trading bot', how: 'C++ · OOP · back-testing', desc: 'Automates trades and back-tests strategies against live market data.', mono: '📈', c: G('#ffe2d1', '#ffbf9a'), code: 'https://github.com/roxanne007/Trading-bot' },
     { id: 'asteroid', cat: 'games', name: 'Asteroid Game', how: 'vector physics · collision systems', desc: 'Thrust, rotate and shoot your way through an asteroid field without getting hit.', img: 'img/asteroid.webp', live: 'https://roxanne007.github.io/Asteroid-Game/', code: 'https://github.com/roxanne007/Asteroid-Game' },
-    { id: 'arcade', cat: 'games', name: 'Retro Arcade', how: 'side-scrolling camera · game state', desc: 'A side-scrolling platformer with gems to collect, platforms to jump, lives and a score.', img: 'img/arcade.webp', live: 'https://roxanne007.github.io/Retro-Arcade-Game/', code: 'https://github.com/roxanne007/Retro-Arcade-Game' },
+    { id: 'arcade', cat: 'games', name: 'Retro Arcade', how: 'my first game · side-scrolling camera · game state', desc: 'My first game: a side-scrolling platformer with gems to collect, platforms to jump, lives and a score.', img: 'img/arcade.webp', live: 'https://roxanne007.github.io/Retro-Arcade-Game/', code: 'https://github.com/roxanne007/Retro-Arcade-Game' },
     { id: 'sine', cat: 'art', name: '3D Sine Games', how: 'sin(distance + frameCount) · WEBGL', desc: 'A field of boxes rippling on a sine wave, with a camera that sweeps around it and falling confetti.', img: 'img/sine.webp', live: 'https://roxanne007.github.io/3D-Sine-Games/', code: 'https://github.com/roxanne007/3D-Sine-Games' },
     { id: 'noisy', cat: 'art', name: 'Noisy Grid', how: 'Perlin noise · frameCount', desc: "Every dot's position and size comes from noise that drifts over time.", img: 'img/noisy.webp', live: 'https://roxanne007.github.io/Noisy-Grid/', code: 'https://github.com/roxanne007/Noisy-Grid' },
     { id: 'solar', cat: 'art', name: 'Solar System', how: 'nested transforms · push() / pop()', desc: 'The earth orbits the sun while its moon orbits the earth, each spinning on its own axis.', img: 'img/solar.webp', live: 'https://roxanne007.github.io/Solar-System/', code: 'https://github.com/roxanne007/Solar-System' },
     { id: 'piano', cat: 'art', name: 'Webcam Piano', how: 'frame differencing · pitch mapping', desc: 'Wave at your camera to play. Movement left to right sets the pitch and top to bottom sets the volume.', mono: '🎹', c: G('#ffe0ec', '#ffb3cf'), live: 'https://roxanne007.github.io/Webcam-Piano/', code: 'https://github.com/roxanne007/Webcam-Piano' },
     { id: 'average', cat: 'art', name: 'Average Face', how: 'per-pixel averaging · lerp', desc: 'Blends a set of portraits into one composite face, pixel by pixel. Move the mouse to fade between a face and the average.', img: 'img/average.webp', live: 'https://roxanne007.github.io/Average-Face/', code: 'https://github.com/roxanne007/Average-Face' },
     { id: 'filter', cat: 'art', name: 'Instagram Filter', how: 'pixel arrays · convolution kernels', desc: 'Sepia and a mouse-controlled radial blur written from scratch, plus blur and Sobel edge-detection kernels.', img: 'img/filter.webp', code: 'https://github.com/roxanne007/Instagram-Filter' },
-    { id: 'fashion', cat: 'web', name: 'ROXANNE Magazine', how: 'wireframes → style guide → build', desc: 'An editorial fashion, beauty and travel site, designed from wireframes and a style guide.', img: 'img/fashion.webp', live: 'https://roxanne007.github.io/Fashion-Magazine/', code: 'https://github.com/roxanne007/Fashion-Magazine' },
-    { id: 'themepark', cat: 'web', name: 'Frozen Sahara', how: 'responsive layout · Google Maps embed', desc: 'A theme park site with an attractions showcase, visitor info and a map to find the park.', img: 'img/themepark.webp', live: 'https://roxanne007.github.io/Theme-park-website/', code: 'https://github.com/roxanne007/Theme-park-website' },
+    { id: 'fashion', cat: 'web', name: 'ROXANNE Magazine', how: 'one of my first websites · wireframes → style guide', desc: 'One of the first websites I ever made: an editorial fashion, beauty and travel site, designed from wireframes and a style guide.', img: 'img/fashion.webp', live: 'https://roxanne007.github.io/Fashion-Magazine/', code: 'https://github.com/roxanne007/Fashion-Magazine' },
+    { id: 'themepark', cat: 'web', name: 'Frozen Sahara', how: 'one of my first websites · responsive layout', desc: 'Another of my first websites: a theme park site with an attractions showcase, visitor info and a map to find the park.', img: 'img/themepark.webp', live: 'https://roxanne007.github.io/Theme-park-website/', code: 'https://github.com/roxanne007/Theme-park-website' },
   ];
   const CATS = [['all', 'All'], ['apps', 'Apps'], ['games', 'Games'], ['art', 'Creative code'], ['web', 'Websites']];
   const PLACES = [
@@ -1221,14 +1221,14 @@ a { color: inherit; }
     const os = $('#os'); os.classList.remove('crt-off', 'crt-on'); void os.offsetWidth; if (!reduce) os.classList.add('crt-on');
     document.body.classList.add('in-desktop');
     $('#intro').setAttribute('aria-hidden', 'true');
-    if (entered) return; entered = true;
-    layoutDesk();
-    if (phone()) return;
+    const first = !entered; entered = true;
+    if (first) layoutDesk();
     const W = desktop.clientWidth, H = desktop.clientHeight;
+    // About Roxanne always pops up when someone arrives at the desktop
     setTimeout(() => {
-      openApp('about', { x: Math.max(110, W * 0.1), y: 30 });
-      if (W > 1150 && H > 640) openApp('projects', { x: Math.min(W - 980, W * 0.3), y: Math.min(H - 560, 210) });
-      focusWin(wins.about.el);
+      if (first && !phone() && W > 1150 && H > 640) openApp('projects', { x: Math.min(W - 980, W * 0.3), y: Math.min(H - 560, 210) });
+      const about = openApp('about', { x: Math.max(110, W * 0.1), y: 30 }) || (wins.about && wins.about.el);
+      if (about) { about.hidden = false; focusWin(about); }
     }, reduce ? 0 : 350);
   }
   function leaveDesktop() { document.body.classList.remove('in-desktop'); $('#intro').removeAttribute('aria-hidden'); }
