@@ -255,30 +255,55 @@ a { color: inherit; }
 .pins button[aria-pressed="true"] { background: var(--ink); color: var(--win); }
 @media (max-width: 640px) { .passport { grid-template-columns: 1fr; grid-template-rows: minmax(300px, 50vh) auto; height: auto; } .passport .gl { border-right: 0; border-bottom: 2px solid var(--line); } }
 
-.booth { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 16px; padding: 16px; min-height: 100%; background: var(--win-2); }
-.booth .cam { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.vf { position: relative; aspect-ratio: 4 / 5; max-height: 60vh; border: 2px solid var(--line); overflow: hidden; background: #111; box-shadow: 3px 3px 0 var(--shadow); }
-.vf .stage { position: absolute; inset: 0; }
-.vf .stage .ph { position: absolute; inset: 0; }
-.vf .cnt { position: absolute; inset: 0; display: grid; place-items: center; font: 700 8rem/1 var(--f-pix); color: #fff; text-shadow: 4px 4px 0 #16151a; pointer-events: none; }
-.vf .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.vf .cap { position: absolute; left: 10px; bottom: 10px; padding: 2px 8px; border: 2px solid #16151a; background: #f4d03f; color: #16151a; font: 500 0.9rem/1.2 var(--f-pix); }
-.vf .nav { position: absolute; top: 50%; translate: 0 -50%; width: 34px; height: 34px; border: 2px solid #16151a; background: #f7f4ec; color: #16151a; cursor: pointer; font: 700 1.1rem/1 var(--f-pix); }
-.vf .nav.l { left: 10px; } .vf .nav.rr { right: 10px; }
-.ph.place-ph { background: var(--c); }
-.ph.place-ph .r { color: rgba(22,21,26,0.55); font-size: 2rem; }
-.fbar { display: flex; flex-wrap: wrap; gap: 6px; }
-.fbar button { padding: 3px 10px; border: 2px solid var(--line); background: var(--win); cursor: pointer; font: 500 0.9rem/1.2 var(--f-pix); }
-.fbar button[aria-pressed="true"] { background: var(--ink); color: var(--win); }
-.snap { align-self: center; width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--line); background: var(--pink); box-shadow: 3px 3px 0 var(--shadow), inset 0 0 0 4px var(--win); cursor: pointer; }
-.snap:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow), inset 0 0 0 4px var(--win); }
-.snap:disabled { opacity: 0.6; cursor: wait; }
-.strip { background: #fff; color: #16151a; padding: 8px 8px 10px; border: 2px solid #16151a; display: flex; flex-direction: column; gap: 6px; box-shadow: 3px 3px 0 #16151a; transform: rotate(2deg); align-self: start; }
+/* photo booth: a real booth using the visitor's camera */
+.pb { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 16px; padding: 14px 16px 16px; min-height: 100%; background: #b3123f; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0 14px, transparent 14px 28px); }
+.pb-cam { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pb-sign { align-self: center; padding: 4px 16px; border: 2px solid #16151a; border-radius: 6px; background: #f4d03f; color: #16151a; font: 700 1.1rem/1.2 var(--f-pix); letter-spacing: 0.08em; box-shadow: 3px 3px 0 #16151a; }
+.pb-sign i { display: inline-block; width: 8px; height: 8px; margin: 0 6px 2px; background: #e8327c; border-radius: 50%; animation: blink 1.4s steps(1) infinite; }
+.pb-screen { position: relative; aspect-ratio: 4 / 5; max-height: 46vh; margin-inline: auto; width: 100%; border: 3px solid #16151a; border-radius: 8px; overflow: hidden; background: #111; box-shadow: 4px 4px 0 #16151a; }
+.pb-screen video, .pb-screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pb-screen video { transform: scaleX(-1); }
+.pb-off { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; padding: 20px; text-align: center; color: #f7f4ec; background: radial-gradient(circle at 50% 40%, #2b2733, #111 70%); }
+.pb-off b { font: 700 1.5rem/1.15 var(--f-pix); }
+.pb-off p { margin: 0; font-size: 0.9rem; opacity: 0.8; max-width: 30ch; justify-self: center; }
+.pb-off .row { justify-content: center; }
+.pb-off .btn { background: #f7f4ec; color: #16151a; }
+.pb-off .btn.p { background: #e8327c; color: #fff; }
+.pb-screen .cnt { position: absolute; inset: 0; display: grid; place-items: center; font: 700 9rem/1 var(--f-pix); color: #fff; text-shadow: 5px 5px 0 #16151a; pointer-events: none; }
+.pb-screen .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.pb-screen .shot-n { position: absolute; right: 10px; top: 10px; padding: 2px 8px; border: 2px solid #16151a; background: #f7f4ec; color: #16151a; font: 500 0.85rem/1.2 var(--f-pix); }
+.pb .fbar { justify-content: center; }
+.pb .fbar button { border-color: #16151a; background: #f7f4ec; color: #16151a; }
+.pb .fbar button[aria-pressed="true"] { background: #16151a; color: #f7f4ec; }
+.pb-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; color: #f7f4ec; font: 500 0.95rem/1.2 var(--f-pix); }
+.snap { width: 66px; height: 66px; border-radius: 50%; border: 3px solid #16151a; background: #e8327c; box-shadow: 3px 3px 0 #16151a, inset 0 0 0 5px #f7f4ec; cursor: pointer; flex: none; }
+.snap:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #16151a, inset 0 0 0 5px #f7f4ec; }
+.snap:disabled { opacity: 0.45; cursor: not-allowed; }
+.pb-out { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.pb-slot-label { color: #f7f4ec; font: 500 0.85rem/1.2 var(--f-pix); text-align: center; }
+.strip { background: #fff; color: #16151a; padding: 8px 8px 10px; border: 2px solid #16151a; display: flex; flex-direction: column; gap: 6px; box-shadow: 3px 3px 0 #16151a; transform: rotate(2deg); }
 .strip .slot { aspect-ratio: 4 / 5; background: #ebe6d9; border: 1.5px solid #16151a; overflow: hidden; display: grid; place-items: center; font: 500 0.8rem/1.2 var(--f-pix); color: #8a8494; }
-.strip .slot .ph { width: 100%; height: 100%; }
-.strip .slot .ph .r { font-size: 0.9rem; }
-.strip p { margin: 2px 0 0; text-align: center; font: 500 0.8rem/1.2 var(--f-pix); }
-@media (max-width: 560px) { .booth { grid-template-columns: 1fr; } .strip { flex-direction: row; transform: none; } .strip .slot { flex: 1; } .strip p { display: none; } }
+.strip .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.strip .slot.new img { animation: develop 1.6s ease-out both; }
+@keyframes develop { from { filter: brightness(2.2) contrast(0.4) saturate(0); } }
+.strip p { margin: 2px 0 0; text-align: center; font: 500 0.78rem/1.2 var(--f-pix); }
+.pb-out .btn { justify-content: center; background: #f7f4ec; color: #16151a; }
+@media (max-width: 600px) { .pb { grid-template-columns: 1fr; } .strip { flex-direction: row; transform: none; } .strip .slot { flex: 1; } .strip p { display: none; } }
+
+/* gallery: Roxanne's own photos */
+.gal { padding: 18px; min-height: 100%; background: var(--win-2); }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; }
+.gal-item { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 10px; border: 2px solid var(--line); background: #fff; color: #16151a; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; transform: rotate(var(--r, 0deg)); transition: transform .2s, box-shadow .2s; text-align: center; font: 500 0.92rem/1.2 var(--f-pix); }
+.gal-item:hover, .gal-item:focus-visible { transform: rotate(0deg) translateY(-4px) scale(1.03); box-shadow: 6px 6px 0 var(--pink); }
+.gal-item .ph { aspect-ratio: 1; border: 1.5px solid #16151a; }
+.gal-item .ph .r { font-size: 1.3rem; }
+.gal-view { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.gal-big { position: relative; flex: 1; min-height: 240px; border: 2px solid var(--line); background: #111; box-shadow: 3px 3px 0 var(--shadow); overflow: hidden; }
+.gal-big .ph { position: absolute; inset: 0; background-color: #111; }
+.gal-big .ph img { object-fit: contain; object-position: 50% 50%; }
+.gal-big .ph.nophoto { background: var(--c); }
+.gal-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gal-cap { font: 700 1.2rem/1.2 var(--f-pix); }
 
 .term { position: absolute; inset: 0; background: #071009; color: #49ff86; font: 500 0.88rem/1.6 var(--f-mono); padding: 14px 16px; overflow: auto; cursor: text; text-shadow: 0 0 6px rgba(73, 255, 134, 0.45); background-image: repeating-linear-gradient(rgba(0,0,0,0.25) 0 1px, transparent 1px 3px); }
 .term .o { white-space: pre-wrap; word-break: break-word; }
@@ -469,7 +494,7 @@ a { color: inherit; }
         <dt>Builds</dt><dd>React, React Native, TypeScript, Node.js, Firebase</dd>
         <dt>Since</dt><dd>2022, freelance, shipping apps for clients and myself</dd>
         <dt>Studied</dt><dd>BSc Computer Science, University of London · Sir John's Scholarship</dd>
-        <dt>Off duty</dt><dd>Travel and photos. Open Passport or the Photo Booth.</dd>
+        <dt>Off duty</dt><dd>Travel and photos. Open Passport or the Gallery.</dd>
         <dt>Status</dt><dd><span class="chip live">Open to full stack and frontend roles</span></dd>
       </dl>
       <div class="row" style="margin-top: 18px">
@@ -575,6 +600,7 @@ a { color: inherit; }
     game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="0.6" fill="currentColor"/><circle cx="18" cy="13.5" r="0.6" fill="currentColor"/></svg>',
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8L9 4.5h6L16.7 7h2.8A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13.2" r="3.6"/></svg>',
+    image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m3.5 17 5-5 4 4 3-3 5 5"/></svg>',
     term: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5M12.5 17H19"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 16h6"/></svg>',
@@ -609,13 +635,13 @@ a { color: inherit; }
   const CATS = [['all', 'All'], ['apps', 'Apps'], ['games', 'Games'], ['art', 'Creative code'], ['web', 'Websites']];
   const PLACES = [
     { id: 'sydney', name: 'Sydney', country: 'Australia', lat: -33.87, lon: 151.21, home: true, post: 'Home base', blurb: 'Where I live and code. Ocean pools, coastal walks and the harbour on a good day.' },
-    { id: 'vietnam', name: 'Vietnam', country: 'Vietnam', lat: 16.05, lon: 108.2, post: 'Basket boats and mountain passes', blurb: 'One of my favourite trips. The photos are in the Photo Booth.' },
+    { id: 'vietnam', name: 'Vietnam', country: 'Vietnam', lat: 16.05, lon: 108.2, post: 'Basket boats and mountain passes', blurb: 'One of my favourite trips. The photos are in the Gallery.' },
     { id: 'phuket', name: 'Phuket', country: 'Thailand', lat: 7.88, lon: 98.39, post: 'Island time', blurb: 'Beaches, long-tail boats and very good mango sticky rice.' },
     { id: 'kgari', name: "K'gari", country: 'Australia', lat: -25.24, lon: 153.13, post: "The world's largest sand island", blurb: 'Sand tracks, freshwater lakes and dingoes.' },
     { id: 'london', name: 'London', country: 'United Kingdom', lat: 51.5, lon: -0.12, post: 'Red phone boxes', blurb: 'Long walks, big museums and the classic Big Ben photo.' },
     { id: 'munich', name: 'Munich', country: 'Germany', lat: 48.14, lon: 11.58, post: 'Matchday', blurb: 'Watching Bayern Munich at the Allianz Arena.' },
   ];
-  // Photo Booth: drop photos into img/travel/ with these names and they appear automatically.
+  // Gallery: drop photos into img/travel/ with these names and they appear automatically.
   const PHOTOS = [
     { src: 'img/roxanne.jpg', cap: 'roxanne.jpg', c: '#e9e3ef' },
     { src: 'img/travel/vietnam-boat.jpg', cap: 'Vietnam', c: '#fff0c9' },
@@ -631,17 +657,18 @@ a { color: inherit; }
     cv: { title: 'CV.pdf', icon: 'doc', color: G('#9aa4b8', '#6b7488'), w: 540, h: 540, tpl: 'tpl-cv' },
     terminal: { title: 'Terminal', icon: 'term', color: G('#9be7b4', '#24202e'), w: 600, h: 370, build: buildTerminal },
     shipit: { title: 'Ship It', icon: 'game', color: G('#7ee0a6', '#2fb36b'), w: 660, h: 480, build: buildGame },
-    booth: { title: 'Photo Booth', icon: 'camera', color: G('#c7a6ff', '#8e5cf0'), w: 580, h: 600, build: buildBooth },
+    booth: { title: 'Photo Booth', icon: 'camera', color: G('#c7a6ff', '#8e5cf0'), w: 660, h: 640, build: buildBooth },
+    gallery: { title: 'Gallery', icon: 'image', color: G('#ffb38a', '#f08a4b'), w: 640, h: 560, build: buildGallery },
     travel: { title: 'Passport', icon: 'globe', color: G('#8fd3ff', '#3b8ff0'), w: 740, h: 500, build: buildTravel },
     fm: { title: 'Radio', icon: 'music', color: G('#ff9ec4', '#ff5a9a'), w: 380, h: 340, build: buildFM },
     mail: { title: 'Contact', icon: 'mail', color: G('#8fd3ff', '#5aa9f0'), w: 500, h: 400, tpl: 'tpl-mail' },
     settings: { title: 'Settings', icon: 'gear', color: G('#b9b4c4', '#8c869a'), w: 460, h: 440, tpl: 'tpl-settings' },
     trash: { title: 'Trash', icon: 'trash', color: G('#b9b4c4', '#8c869a'), w: 440, h: 330, tpl: 'tpl-trash' },
   };
-  const DESK_ICONS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'booth', 'travel'];
-  const DOCK = ['about', 'projects', 'cv', 'terminal', '|', 'shipit', 'booth', 'travel', 'fm', '|', 'mail', 'settings'];
+  const DESK_ICONS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'gallery', 'booth', 'travel'];
+  const DOCK = ['about', 'projects', 'cv', 'terminal', '|', 'shipit', 'gallery', 'booth', 'travel', 'fm', '|', 'mail', 'settings'];
   const DOCK_PHONE = ['about', 'projects', 'cv', 'mail'];
-  const HOME_APPS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'booth', 'travel', 'fm', 'mail', 'settings', 'trash'];
+  const HOME_APPS = ['about', 'projects', 'cv', 'terminal', 'shipit', 'gallery', 'booth', 'travel', 'fm', 'mail', 'settings', 'trash'];
 
   const toastEl = $('#toast'); let toastT;
   function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 2200); }
@@ -778,38 +805,125 @@ a { color: inherit; }
     const pv = $('.piano', el); wins[id] = { el, cleanup: pv ? playPiano(pv) : null }; markDock();
   }
 
-  function photoHTML(p) { return `<div class="ph place-ph" style="--c:${p.c}"><img src="${p.src}" alt="${esc(p.cap)}"><span class="r">${esc(p.cap)}<small>photo coming soon</small></span></div>`; }
+  function photoHTML(p) { return `<div class="ph place-ph" style="--c:${p.c}"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><span class="r">${esc(p.cap)}<small>photo coming soon</small></span></div>`; }
+
+  function buildGallery(body) {
+    const tilts = [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2];
+    body.innerHTML = `<div class="gal"><div class="gal-grid">${PHOTOS.map((p, i) => `<button class="gal-item" type="button" data-i="${i}" style="--r:${tilts[i % tilts.length]}deg">${photoHTML(p)}<span>${esc(p.cap)}</span></button>`).join('')}</div><div class="gal-view" hidden><div class="gal-nav"><button class="btn" type="button" data-g="back">← All photos</button><span class="gal-cap" aria-live="polite"></span><span class="row"><button class="btn" type="button" data-g="-1" aria-label="Previous photo">‹</button><button class="btn" type="button" data-g="1" aria-label="Next photo">›</button></span></div><div class="gal-big"></div></div></div>`;
+    const grid = $('.gal-grid', body), view = $('.gal-view', body), big = $('.gal-big', body), cap = $('.gal-cap', body);
+    let idx = 0;
+    wirePhotos(grid);
+    function show(i) {
+      idx = (i + PHOTOS.length) % PHOTOS.length;
+      big.innerHTML = photoHTML(PHOTOS[idx]); wirePhotos(big); cap.textContent = PHOTOS[idx].cap;
+      grid.hidden = true; view.hidden = false;
+      if (!reduce) big.firstChild.animate?.([{ opacity: 0, transform: 'scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    }
+    grid.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) show(+b.dataset.i); });
+    view.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; if (b.dataset.g === 'back') { view.hidden = true; grid.hidden = false; } else show(idx + +b.dataset.g); });
+    body.addEventListener('keydown', e => { if (view.hidden) return; if (e.key === 'ArrowRight') show(idx + 1); else if (e.key === 'ArrowLeft') show(idx - 1); else if (e.key === 'Escape') { view.hidden = true; grid.hidden = false; } });
+  }
+
   function buildBooth(body) {
-    const FILTERS = [['Normal', 'none'], ['B&W', 'grayscale(1) contrast(1.15)'], ['Blush', 'url(#duo) contrast(1.05)'], ['Film', 'sepia(0.45) contrast(1.1) saturate(1.25) brightness(1.04)'], ['Pop', 'contrast(1.5) saturate(1.7)']];
-    body.innerHTML = `<div class="booth"><div class="cam"><div class="vf"><div class="stage"></div><div class="flash"></div><div class="cnt" aria-live="assertive"></div><span class="cap"></span><button class="nav l" type="button" aria-label="Previous photo">‹</button><button class="nav rr" type="button" aria-label="Next photo">›</button></div><div class="fbar" role="group" aria-label="Filters">${FILTERS.map(([n], i) => `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div><button class="snap" type="button" aria-label="Take a photo strip"></button></div><div class="strip" aria-label="Photo strip"><div class="slot">1</div><div class="slot">2</div><div class="slot">3</div><div class="slot">4</div><p>Roxanne · ${new Date().getFullYear()}</p></div></div>`;
-    const stage = $('.stage', body), cap = $('.cap', body), cnt = $('.cnt', body), flash = $('.flash', body), snap = $('.snap', body), slots = $$('.slot', body);
-    let idx = 0, filt = 0, alive = true, busy = false;
-    function show(i) { idx = (i + PHOTOS.length) % PHOTOS.length; stage.innerHTML = photoHTML(PHOTOS[idx]); wirePhotos(stage); $('img', stage).style.filter = FILTERS[filt][1]; cap.textContent = PHOTOS[idx].cap; }
-    $('.nav.l', body).onclick = () => show(idx - 1);
-    $('.nav.rr', body).onclick = () => show(idx + 1);
-    $('.fbar', body).addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filt = +b.dataset.f; $$('[data-f]', body).forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('img', stage).style.filter = FILTERS[filt][1]; });
-    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-    snap.onclick = async () => {
-      if (busy) return; busy = true; snap.disabled = true;
-      slots.forEach(s => { s.innerHTML = ''; s.textContent = '·'; });
-      for (let k = 0; k < 4 && alive; k++) {
-        show(idx + (k ? 1 : 0));
-        for (const n of ['3', '2', '1']) { cnt.textContent = n; await wait(420); }
-        cnt.textContent = '';
-        if (!reduce) flash.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: 380, easing: 'ease-out' });
-        slots[k].innerHTML = photoHTML(PHOTOS[idx]); wirePhotos(slots[k]); $('img', slots[k]).style.filter = FILTERS[filt][1];
-        await wait(380);
+    const FILTERS = [['Normal', 'none'], ['B&W', 'grayscale(1) contrast(1.15)'], ['Pink', 'url(#duo) contrast(1.05)'], ['Film', 'sepia(0.5) contrast(1.1) saturate(1.25)'], ['Pop', 'contrast(1.45) saturate(1.8)']];
+    const date = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+    body.innerHTML = `<div class="pb">
+      <div class="pb-cam">
+        <div class="pb-sign"><i></i>PHOTO BOOTH<i></i></div>
+        <div class="pb-screen">
+          <video playsinline muted hidden></video><canvas class="pb-still" hidden></canvas>
+          <div class="pb-off"><b>Smile!</b><p>This booth uses your camera to take 4 photos and print a strip. Nothing is uploaded; the photos stay on your device.</p><div class="row"><button class="btn p" type="button" data-b="on">Turn on camera</button><label class="btn">Use a photo<input type="file" accept="image/*" hidden></label></div></div>
+          <div class="cnt" aria-live="assertive"></div><div class="flash"></div><span class="shot-n" hidden></span>
+        </div>
+        <div class="fbar" role="group" aria-label="Filters">${FILTERS.map(([n], i) => `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
+        <div class="pb-ctrl"><button class="snap" type="button" aria-label="Take 4 photos" disabled></button><span class="pb-tip">Turn on the camera to start</span></div>
+      </div>
+      <div class="pb-out"><span class="pb-slot-label">your strip</span><div class="strip"><div class="slot">1</div><div class="slot">2</div><div class="slot">3</div><div class="slot">4</div><p>Roxanne's booth · ${esc(date)}</p></div><a class="btn" download="photo-booth-strip.png" hidden>Save strip ↓</a></div>
+    </div>`;
+    const video = $('video', body), still = $('.pb-still', body), off = $('.pb-off', body), offMsg = $('.pb-off p', body), cnt = $('.cnt', body), flash = $('.flash', body), shotN = $('.shot-n', body);
+    const snap = $('.snap', body), tip = $('.pb-tip', body), slots = $$('.slot', body), save = $('.pb-out a', body), fileIn = $('input[type=file]', body);
+    let stream = null, srcImg = null, filt = 0, busy = false, alive = true, ac = null;
+    function ready(msg) { snap.disabled = false; tip.textContent = msg; }
+    async function camOn() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offMsg.textContent = "This browser can't use a camera here. Use a photo instead."; return; }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 1200 } }, audio: false });
+        if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
+        video.srcObject = stream; await video.play();
+        srcImg = null; still.hidden = true; video.hidden = false; off.hidden = true; applyLive();
+        ready('Press the button for 4 shots');
+      } catch (e) { offMsg.textContent = 'No camera access. Allow the camera in your browser settings, or use a photo instead.'; }
+    }
+    function drawCover(ctx, src, sw, sh, W, H, mirror) {
+      const s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s;
+      ctx.save(); if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); } ctx.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); ctx.restore();
+    }
+    function applyLive() { const f = FILTERS[filt][1]; video.style.filter = f; still.style.filter = f; }
+    fileIn.addEventListener('change', () => {
+      const file = fileIn.files && fileIn.files[0]; if (!file) return;
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { srcImg = img; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.hidden = true; still.hidden = false; still.width = 480; still.height = 600; drawCover(still.getContext('2d'), img, img.naturalWidth, img.naturalHeight, 480, 600, false); off.hidden = true; applyLive(); ready('Press the button for 4 shots'); };
+      img.src = url;
+    });
+    $('[data-b="on"]', body).addEventListener('click', camOn);
+    $('.fbar', body).addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filt = +b.dataset.f; $$('[data-f]', body).forEach(x => x.setAttribute('aria-pressed', String(x === b))); applyLive(); });
+    function filterPixels(ctx, W, H) {
+      if (filt === 0) return;
+      const d = ctx.getImageData(0, 0, W, H), p = d.data;
+      const con = (v, c) => (v - 128) * c + 128;
+      for (let i = 0; i < p.length; i += 4) {
+        let r = p[i], g = p[i + 1], b = p[i + 2];
+        const l = 0.3 * r + 0.59 * g + 0.11 * b;
+        if (filt === 1) { r = g = b = con(l, 1.15); }
+        else if (filt === 2) { const k = Math.min(1, Math.max(0, con(l, 1.05) / 255)); r = 46 + k * 209; g = 13 + k * 199; b = 58 + k * 177; }
+        else if (filt === 3) { const sr = r * 0.393 + g * 0.769 + b * 0.189, sg = r * 0.349 + g * 0.686 + b * 0.168, sb = r * 0.272 + g * 0.534 + b * 0.131; r = con(r + (sr - r) * 0.5, 1.1); g = con(g + (sg - g) * 0.5, 1.1); b = con(b + (sb - b) * 0.5, 1.1); }
+        else if (filt === 4) { r = con(l + (r - l) * 1.8, 1.45); g = con(l + (g - l) * 1.8, 1.45); b = con(l + (b - l) * 1.8, 1.45); }
+        p[i] = r < 0 ? 0 : r > 255 ? 255 : r; p[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g; p[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
       }
-      busy = false; snap.disabled = false; if (alive) toast('Photo strip done');
-    };
-    show(0);
-    return () => { alive = false; };
+      ctx.putImageData(d, 0, 0);
+    }
+    function grab() {
+      const c = document.createElement('canvas'); c.width = 480; c.height = 600; const ctx = c.getContext('2d');
+      if (srcImg) drawCover(ctx, srcImg, srcImg.naturalWidth, srcImg.naturalHeight, 480, 600, false);
+      else drawCover(ctx, video, video.videoWidth || 640, video.videoHeight || 480, 480, 600, true);
+      filterPixels(ctx, 480, 600); return c;
+    }
+    function shutter() {
+      try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.createBuffer(1, ac.sampleRate * 0.12, ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.35; s.buffer = n; s.connect(g).connect(ac.destination); s.start(); } catch (e) {}
+    }
+    function printStrip(shots) {
+      const W = 300, PH = 360, M = 16, c = document.createElement('canvas'); c.width = W; c.height = M + shots.length * (PH + 10) + 50; const g = c.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
+      shots.forEach((s, i) => g.drawImage(s, M, M + i * (PH + 10), W - M * 2, PH));
+      g.fillStyle = '#16151a'; g.font = '600 18px "Pixelify Sans", monospace'; g.textAlign = 'center'; g.fillText("Roxanne's booth · " + date, W / 2, c.height - 22);
+      return c.toDataURL('image/png');
+    }
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+    snap.addEventListener('click', async () => {
+      if (busy || snap.disabled) return; busy = true; snap.disabled = true; save.hidden = true;
+      slots.forEach((s, i) => { s.classList.remove('new'); s.innerHTML = ''; s.textContent = String(i + 1); });
+      const shots = [];
+      for (let k = 0; k < 4 && alive; k++) {
+        shotN.hidden = false; shotN.textContent = `${k + 1} / 4`; tip.textContent = k ? 'Strike a new pose!' : 'Get ready…';
+        for (const n of ['3', '2', '1']) { cnt.textContent = n; await wait(650); }
+        cnt.textContent = ''; shutter();
+        if (!reduce) flash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
+        const shot = grab(); shots.push(shot);
+        const img = new Image(); img.alt = `Photo ${k + 1}`; img.src = shot.toDataURL('image/jpeg', 0.85);
+        slots[k].textContent = ''; slots[k].append(img); slots[k].classList.add('new');
+        await wait(700);
+      }
+      shotN.hidden = true; busy = false; snap.disabled = false;
+      if (!alive) return;
+      save.href = printStrip(shots); save.hidden = false; tip.textContent = 'Printed! Take another?';
+    });
+    return () => { alive = false; if (stream) stream.getTracks().forEach(t => t.stop()); if (ac) ac.close(); };
   }
 
   // land mask: 72 rows x 144 columns, 2.5° cells, 1 bit per cell
   const LAND = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC/0//7gAAACAAAAAAAAAAAAAz/P//8AB4AAAADAAAAAAAABC7AP//+AAAAA4AL4AAAAAAADwLQAP/8AAAAGAD/oAIAAgEAAfG/wP/4AAAAEHf//9/gAA///1Ft4H/gAA/4V6///////8P////4+H8BAA/0/////////AP////UcHwCAH3//////////A////8BgBgAAPn////////64AGB//+B+AAAAPj///////4DAAIAf//j+AAACFP///////gOABAAP//7/gAAJH////////wMAAAAH////wAAB/////////wAAAAAD///0QAAB/////////wAAAAAB///9AAAA//X//////oAAAAAD///wAAAB6+D//////EAAAAAD///gAAAHhvb/////8IAAAAAB///AAAAPAp/////+IIAAAAAB///AAAAA8Af/////EwAAAAAAf/8AAAAH8AP/////BAAAAAAAX/4AAAAP/Ov/////gAAAAAAAP8EAAAAP///v////gAAAAAAAD4EAAAA///3x////AAAAAAAAB4AAAAA///3+H//+gAAAAAAAA4gAAAB///7/D+fgAAAAAAAAA9gYAAA///7+B8fQAAAAAAAAAHgBAAB///94BwHggAAAAAAAAA4AAAB////gAwHwwAAAAAAAAAAoAAB///+QAwBwQAAAAAAAAAF/AAAf///wAAEAAAAAAAAAAAB/gAAPv//wAICAAAAAAAAAAAB/8AAAH//gAAGGAAAAAAAAAAD/8AAAD//AAACOAAAAAAAAAAD/9AAAD/+AAAHOjAAAAAAAAAD//4AAD/8AAABCg8AAAAAAAAD//8AAB/8AAAAgAeAAAAAAAAD//8AAB/8AAAACoIAAAAAAAAB//4AAA/8AAAAACAAAAAAAAAA//wAAB/8QAAAADAAAAAAAAAAf/wAAB/8wAAAAfkAAAAAAAAAP/wAAB/4wAAAAf+AAAAAAAAAP/wAAB/wgAAAD//AAAAAAAAAP/AAAA/xgAAAH//gAAAAAAAAP8AAAA/gAAAAD//gAAAAAAAAf8AAAAfgAAAAD//gAAAAAAAAf4AAAAfAAAAAD//gAAAAAAAAf4AAAAeAAAAADg/gAAAAAAAAfgAAAAAAAAAAAAPAAAAAAAAAfAAAAAAAAAAAAAAACAAAAAAA8AAAAAAAAAAAAACAEQAAAAAAcAAAAAAAAAAAAAAAIAAAAAAA4AAAAAAAAAAAAAAAQAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAACAAAAAAAMAADMDAAAAAAAAAAGAAAAAAT/8f////wAAAAAAAAeAAAE////5//////gAAAEAP6/AAA////////////gAAP////4AAf///////////+AAD////6IDH////////////+AAH/////4AP////////////8AAf/////////////////////4////////////////////////////////////////////////';
   function buildTravel(body) {
-    body.innerHTML = `<div class="passport"><div class="gl"><canvas role="img" aria-label="Globe with flight paths from Sydney to places I have travelled"></canvas><span class="hint">drag to spin · tap a pin</span></div><aside><span class="stamp">Passport · ${PLACES.length - 1} stamps</span><div class="place" aria-live="polite"></div><div class="pins" role="group" aria-label="Places">${PLACES.map(p => `<button type="button" data-pin="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('')}</div><button class="btn p" type="button" data-open="booth" style="align-self: flex-start">Open the Photo Booth</button></aside></div>`;
+    body.innerHTML = `<div class="passport"><div class="gl"><canvas role="img" aria-label="Globe with flight paths from Sydney to places I have travelled"></canvas><span class="hint">drag to spin · tap a pin</span></div><aside><span class="stamp">Passport · ${PLACES.length - 1} stamps</span><div class="place" aria-live="polite"></div><div class="pins" role="group" aria-label="Places">${PLACES.map(p => `<button type="button" data-pin="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('')}</div><button class="btn p" type="button" data-open="gallery" style="align-self: flex-start">Open the Gallery</button></aside></div>`;
     const cv = $('canvas', body), g = cv.getContext('2d'), box = cv.parentElement, info = $('.place', body);
     const bin = atob(LAND), pts = [];
     for (let i = 0; i < 72; i++) for (let j = 0; j < 144; j++) { const k = i * 144 + j; if (bin.charCodeAt(k >> 3) & (128 >> (k & 7))) { const la = (90 - (i + 0.5) * 2.5) * Math.PI / 180, lo = (-180 + (j + 0.5) * 2.5) * Math.PI / 180; pts.push([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]); } }
