@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<meta property="og:title" content="Roxanne-Mary Bell">
+<meta property="og:description" content="Full stack engineer in Sydney. React, React Native, Node.js, Firebase, games and creative coding.">
+<meta property="og:url" content="https://roxannemarybell.com">
+<title>Roxanne-Mary Bell</title>
+<meta name="description" content="Roxanne-Mary Bell, full stack engineer in Sydney. React, React Native, Node.js, Firebase, games and creative coding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: night-mode creative-coding studio. A particle-built name you can smash,
+   a neon three-ink palette (pink, orange, cyan) used for light only, mono labels as UI chrome. */
+:root {
+  --bg: #0b0a14;
+  --surface: #14131f;
+  --surface-2: #1c1a2a;
+  --ink: #f5f2fc;
+  --muted: #a29fb9;
+  --rule: rgba(245, 242, 252, 0.1);
+  --dots: rgba(245, 242, 252, 0.07);
+  --pink: #ff4d9d;
+  --orange: #ffa14a;
+  --cyan: #3fd6ff;
+  --on-accent: #16040d;
+  --glow: rgba(255, 77, 157, 0.18);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --f-display: "Unbounded", "Arial Black", "Helvetica Neue", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+  --max: 1200px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f3fb; --surface: #ffffff; --surface-2: #efebf7; --ink: #15121f; --muted: #5e5a73;
+    --rule: rgba(21, 18, 31, 0.11); --dots: rgba(21, 18, 31, 0.08);
+    --pink: #de1f78; --orange: #d9650a; --cyan: #0590bb; --on-accent: #ffffff;
+    --glow: rgba(222, 31, 120, 0.1); --shadow: rgba(40, 20, 70, 0.22);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f6f3fb; --surface: #ffffff; --surface-2: #efebf7; --ink: #15121f; --muted: #5e5a73;
+  --rule: rgba(21, 18, 31, 0.11); --dots: rgba(21, 18, 31, 0.08);
+  --pink: #de1f78; --orange: #d9650a; --cyan: #0590bb; --on-accent: #ffffff;
+  --glow: rgba(222, 31, 120, 0.1); --shadow: rgba(40, 20, 70, 0.22);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; } img { max-width: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 17px/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+::selection { background: var(--pink); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
+.mono { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.03em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+kbd { font-family: var(--f-mono); font-size: 0.72rem; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--rule); background: var(--surface-2); }
+
+/* ---------- header ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--rule);
+}
+header.top .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+.mark { font: 900 1rem/1 var(--f-display); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.mark i { width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(var(--pink), var(--orange), var(--cyan), var(--pink)); display: inline-block; animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+nav.links { display: flex; gap: 22px; }
+nav.links a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--muted); transition: color .2s; }
+nav.links a:hover { color: var(--ink); }
+.hbtn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font: 500 0.85rem/1 var(--f-body); }
+.hbtn:hover { border-color: var(--pink); }
+.hbtn svg { width: 16px; height: 16px; }
+.clock { color: var(--muted); white-space: nowrap; }
+@media (max-width: 860px) { .clock { display: none; } }
+@media (max-width: 620px) { nav.links { display: none; } .hbtn .lbl { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto; height: 120%; pointer-events: none;
+  background: radial-gradient(40% 45% at 30% 40%, var(--glow), transparent 70%),
+              radial-gradient(35% 40% at 75% 55%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 70%);
+}
+.hero .wrap { position: relative; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: 0.86rem; font-weight: 500; color: var(--muted); }
+.status b { width: 8px; height: 8px; border-radius: 50%; background: #2bd47f; box-shadow: 0 0 0 4px rgba(43, 212, 127, 0.18); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(43, 212, 127, 0); } }
+.art { position: relative; height: clamp(230px, 36vw, 470px); margin-top: 1rem; touch-action: pan-y; cursor: crosshair; }
+.art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hint { position: absolute; right: 0; bottom: 0; color: var(--muted); pointer-events: none; }
+.lede { font: 500 clamp(1.25rem, 2.8vw, 1.9rem)/1.3 var(--f-body); letter-spacing: -0.01em; max-width: 30ch; margin: 1.2rem 0 0; }
+.lede .rot { font-family: var(--f-display); font-weight: 700; background: linear-gradient(90deg, var(--pink), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede .caret { display: inline-block; width: 3px; height: 0.95em; margin-left: 3px; vertical-align: -0.1em; background: var(--orange); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.sub { color: var(--muted); max-width: 52ch; margin: 1rem 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.8rem; }
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
+  font: 600 0.98rem/1 var(--f-body); text-decoration: none; border: 1.5px solid var(--ink); cursor: pointer;
+  background: transparent; color: var(--ink); transition: transform .2s cubic-bezier(.2,.8,.2,1), background .2s, color .2s;
+}
+.btn.primary { border-color: transparent; background: linear-gradient(100deg, var(--pink), var(--orange)); color: var(--on-accent); box-shadow: 0 10px 30px -10px var(--pink); }
+.btn:hover { transform: translateY(-2px); }
+.btn .arr { transition: transform .2s; }
+.btn:hover .arr { transform: translateX(4px); }
+
+/* ---------- marquee ---------- */
+.marquee { border-block: 1px solid var(--rule); background: var(--surface); overflow: hidden; }
+.marquee .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.marquee span { font: 700 clamp(1rem, 2vw, 1.35rem)/1 var(--f-display); padding: 1.1rem 1.4rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 1.4rem; }
+.marquee span::after { content: "✦"; color: var(--pink); font-size: 0.8em; }
+.marquee span:nth-child(3n+2)::after { color: var(--orange); }
+.marquee span:nth-child(3n)::after { color: var(--cyan); }
+@keyframes slide { to { transform: translateX(-50%); } }
+.marquee:hover .track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee .track, .mark i, .status b, .lede .caret { animation: none; } }
+
+/* ---------- sections ---------- */
+section.block { padding-block: clamp(4rem, 9vw, 7rem); }
+.head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; margin-bottom: 2.6rem; }
+@media (max-width: 780px) { .head { grid-template-columns: 1fr; } }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); margin: 0 0 0.9rem; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+h2 { font: 900 clamp(2rem, 5.6vw, 4rem)/0.98 var(--f-display); letter-spacing: -0.04em; margin: 0; text-wrap: balance; }
+h2 em { font-style: normal; background: linear-gradient(90deg, var(--pink), var(--orange) 60%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.head p { color: var(--muted); margin: 0; max-width: 50ch; }
+
+/* ---------- products ---------- */
+.products { border-top: 1px solid var(--rule); counter-reset: none; }
+.product {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.4fr) auto; gap: 10px 40px; align-items: center;
+  padding: 1.7rem 1rem; border-bottom: 1px solid var(--rule); isolation: isolate; text-decoration: none;
+}
+.product::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pink) 16%, transparent), color-mix(in srgb, var(--cyan) 8%, transparent));
+  transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.product:hover::before { transform: scaleX(1); }
+.product h3 { font: 700 clamp(1.3rem, 2.6vw, 1.9rem)/1.1 var(--f-display); letter-spacing: -0.03em; margin: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.product:hover h3 { transform: translateX(10px); }
+.product p { margin: 0; color: var(--muted); }
+.product .stack { margin-top: 0.55rem; color: var(--ink); opacity: 0.85; }
+.chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.chip.live { border-color: color-mix(in srgb, var(--cyan) 45%, transparent); color: var(--cyan); }
+.chip.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+a.product:hover .chip.live { background: var(--cyan); color: var(--on-accent); }
+@media (max-width: 780px) { .product { grid-template-columns: 1fr; padding-inline: 0.5rem; } .product .chip { justify-self: start; } }
+
+/* ---------- sketchbook ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+.filters button { font: 500 0.9rem/1 var(--f-body); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--muted); cursor: pointer; transition: all .2s; }
+.filters button:hover { color: var(--ink); border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filters button .n { font-family: var(--f-mono); font-size: 0.72rem; opacity: 0.6; margin-left: 4px; }
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 26px; }
+@media (max-width: 1000px) { .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .plates { grid-template-columns: 1fr; } }
+.plate { display: flex; flex-direction: column; gap: 10px; min-width: 0; perspective: 900px; }
+.frame {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative; display: block; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 14px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--rule);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
+  transition: transform .25s ease-out, box-shadow .3s;
+}
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(400px circle at var(--gx) var(--gy), rgba(255,255,255,0.22), transparent 45%); }
+.plate:hover .frame { box-shadow: 0 30px 60px -30px var(--shadow), 0 0 0 1px color-mix(in srgb, var(--pink) 50%, transparent); }
+.plate:hover .frame img { transform: scale(1.06); }
+.plate:hover .frame::after { opacity: 1; }
+.frame .tag { position: absolute; left: 10px; top: 10px; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(6px); }
+.plate h3 { font: 700 1.2rem/1.2 var(--f-display); letter-spacing: -0.02em; margin: 6px 0 0; }
+.plate .how { color: var(--orange); margin: 0; }
+.plate p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.plate .row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 2px; }
+.plate .row a { font-weight: 600; font-size: 0.92rem; text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; transition: background-size .25s; }
+.plate .row a:hover { background-size: 100% 100%; color: var(--on-accent); }
+.piano { display: grid; grid-template-columns: repeat(14, 1fr); width: 100%; height: 100%; background: #0d0c18; }
+.piano span { border-right: 1px solid rgba(255,255,255,0.06); }
+
+/* ---------- now strip ---------- */
+.now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 18px; background: var(--surface); overflow: hidden; }
+.now > div { padding: 1.4rem 1.5rem; border-right: 1px solid var(--rule); }
+.now > div:last-child { border-right: 0; }
+.now .k { color: var(--muted); margin: 0 0 6px; }
+.now .v { font: 600 1.08rem/1.35 var(--f-body); margin: 0; }
+@media (max-width: 780px) { .now { grid-template-columns: 1fr; } .now > div { border-right: 0; border-bottom: 1px solid var(--rule); } .now > div:last-child { border-bottom: 0; } }
+
+/* ---------- about ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+@media (max-width: 880px) { .about { grid-template-columns: 1fr; gap: 40px; } }
+.bio p { margin: 0 0 1rem; max-width: 60ch; }
+.bio p:first-child { font: 500 1.3rem/1.45 var(--f-body); letter-spacing: -0.01em; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.6rem; }
+.skills span { padding: 8px 13px; border-radius: 10px; background: var(--surface); border: 1px solid var(--rule); font-size: 0.9rem; transition: transform .2s, border-color .2s; }
+.skills span:hover { transform: translateY(-3px) rotate(-2deg); border-color: var(--orange); }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--pink), var(--orange), var(--cyan)); border-radius: 2px; }
+.timeline li { position: relative; padding: 0 0 1.6rem 2rem; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.timeline li.now::before { background: var(--pink); border-color: var(--pink); box-shadow: 0 0 0 5px var(--glow); }
+.timeline .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline h4 { margin: 0.15rem 0 0.15rem; font: 600 1.05rem/1.3 var(--f-body); }
+.timeline p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- contact ---------- */
+.contact { position: relative; overflow: hidden; border-top: 1px solid var(--rule); }
+.contact h2 { font-size: clamp(2.6rem, 10vw, 7.6rem); letter-spacing: -0.055em; line-height: 0.92; }
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 2.2rem; }
+.email code { font: 500 clamp(1rem, 2.6vw, 1.4rem)/1.3 var(--f-mono); padding: 14px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; user-select: all; overflow-wrap: anywhere; }
+.socials { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 2rem; }
+.socials a { font-weight: 600; text-decoration: none; background: linear-gradient(var(--cyan), var(--cyan)) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; }
+footer { padding-block: 2rem; color: var(--muted); border-top: 1px solid var(--rule); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- command menu ---------- */
+.cmd-bg { position: fixed; inset: 0; z-index: 50; background: rgba(5, 4, 12, 0.55); backdrop-filter: blur(6px); display: grid; place-items: start center; padding: max(12vh, env(safe-area-inset-top, 0px)) var(--gr) 16px var(--gl); }
+.cmd { width: min(560px, 100%); background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6); overflow: hidden; }
+.cmd input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font: 500 1.05rem/1 var(--f-body); padding: 18px 20px; outline: none; }
+.cmd ul { list-style: none; margin: 0; padding: 8px; max-height: 50vh; overflow: auto; }
+.cmd li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+.cmd li[aria-selected="true"] { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--pink); }
+.cmd li .g { color: var(--muted); }
+.cmd .foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--rule); color: var(--muted); }
+
+/* ---------- cursor + toast ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid var(--pink); pointer-events: none; transition: width .2s, height .2s, margin .2s, background .2s, border-color .2s; mix-blend-mode: normal; }
+.cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--pink) 14%, transparent); border-color: var(--orange); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 70; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>RMB</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#sketchbook">Sketchbook</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="clock mono" id="clock">Sydney</span>
+    <button class="hbtn" type="button" id="theme" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="hbtn" type="button" id="cmd-open" aria-label="Open command menu"><span class="lbl">Menu</span><kbd>⌘K</kbd></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="status"><b aria-hidden="true"></b>Open to full stack and frontend roles · Sydney or remote</span>
+      </div>
+      <h1 id="name" class="sr">Roxanne-Mary Bell</h1>
+      <div class="art" id="art" aria-hidden="true">
+        <canvas id="particles"></canvas>
+        <span class="hint mono" id="hint">move through it · click to smash it</span>
+      </div>
+      <p class="lede">Full stack engineer who builds <span class="rot" id="rot">products people use</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="sub">I ship web and mobile apps with React, React Native, Node.js and Firebase, and I've been making things move in the browser since my first p5.js sketch.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Tech I use">
+    <div class="track">
+      <span>React</span><span>React Native</span><span>TypeScript</span><span>Node.js</span><span>Firebase</span><span>Expo</span><span>p5.js</span><span>C++</span><span>Python</span><span>Stripe</span><span>Google Maps</span><span>Docker</span><span>AWS</span>
+      <span aria-hidden="true">React</span><span aria-hidden="true">React Native</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">Expo</span><span aria-hidden="true">p5.js</span><span aria-hidden="true">C++</span><span aria-hidden="true">Python</span><span aria-hidden="true">Stripe</span><span aria-hidden="true">Google Maps</span><span aria-hidden="true">Docker</span><span aria-hidden="true">AWS</span>
+    </div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Products</p>
+          <h2>Things people <em>actually use</em></h2>
+        </div>
+        <p>Since 2022 I've been building and shipping apps for clients and for myself, owning each one from the first conversation to supporting it in production.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <h3>Food waste marketplace</h3>
+          <div>
+            <p>A mobile marketplace where restaurants and cafes sell surplus food at a discount instead of throwing it away.</p>
+            <p class="stack mono">React Native · Firebase · JavaScript</p>
+          </div>
+          <span class="chip">Mobile app</span>
+        </article>
+        <article class="product">
+          <h3>Household app</h3>
+          <div>
+            <p>An app for shared households that keeps everyone in the house in sync in real time.</p>
+            <p class="stack mono">React Native · Expo · Node.js · Firestore</p>
+          </div>
+          <span class="chip">In private development</span>
+        </article>
+        <article class="product">
+          <h3>Events Finder</h3>
+          <div>
+            <p>Local event discovery with geolocation and category filters, built mobile-first so it stays quick on a phone.</p>
+            <p class="stack mono">React Native · Firebase · Google Maps</p>
+          </div>
+          <span class="chip">Mobile app</span>
+        </article>
+        <a class="product" href="https://roxanne007.github.io/Music-Turntable/" target="_blank" rel="noopener">
+          <h3>Music Turntable</h3>
+          <div>
+            <p>Dual DJ decks with waveforms, looping, cue, pitch and a crossfader. I built it as a JUCE C++ desktop app, then ported it to the browser.</p>
+            <p class="stack mono">C++ · JUCE · JavaScript · WaveSurfer.js</p>
+          </div>
+          <span class="chip live">Live demo ↗</span>
+        </a>
+        <a class="product" href="https://github.com/roxanne007/Trading-bot" target="_blank" rel="noopener">
+          <h3>Algorithmic trading bot</h3>
+          <div>
+            <p>Automates trades and back-tests strategies against live market data.</p>
+            <p class="stack mono">C++ · OOP · Back-testing</p>
+          </div>
+          <span class="chip live">View code ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sketchbook">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Sketchbook</p>
+          <h2>Games, graphics and <em>experiments</em></h2>
+        </div>
+        <p>Creative coding is how I learn. Almost everything here runs in your browser, so go and break something.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All<span class="n">10</span></button>
+        <button type="button" data-f="game" aria-pressed="false">Games<span class="n">2</span></button>
+        <button type="button" data-f="gen" aria-pressed="false">Generative<span class="n">3</span></button>
+        <button type="button" data-f="media" aria-pressed="false">Image &amp; sound<span class="n">3</span></button>
+        <button type="button" data-f="web" aria-pressed="false">Web<span class="n">2</span></button>
+      </div>
+      <div class="plates" id="plates">
+        <article class="plate" data-cat="game">
+          <a class="frame" href="https://roxanne007.github.io/Asteroid-Game/" target="_blank" rel="noopener"><img src="../../img/asteroid.webp" alt="Asteroid Game: a spaceship above a curved planet surface in a starfield" loading="lazy" width="800" height="500"><span class="tag chip">Game</span></a>
+          <h3>Asteroid Game</h3>
+          <p class="how mono">vector physics · collision systems</p>
+          <p>Thrust, rotate and shoot your way through an asteroid field without getting hit.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Asteroid-Game/" target="_blank" rel="noopener">Play</a><a href="https://github.com/roxanne007/Asteroid-Game" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="game">
+          <a class="frame" href="https://roxanne007.github.io/Retro-Arcade-Game/" target="_blank" rel="noopener"><img src="../../img/arcade.webp" alt="Retro Arcade Game: a pixel platformer with clouds, trees, mountains and floating platforms" loading="lazy" width="800" height="500"><span class="tag chip">Game</span></a>
+          <h3>Retro Arcade</h3>
+          <p class="how mono">side-scrolling camera · game state</p>
+          <p>A side-scrolling platformer with gems to collect, platforms to jump, lives and a score.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Retro-Arcade-Game/" target="_blank" rel="noopener">Play</a><a href="https://github.com/roxanne007/Retro-Arcade-Game" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="gen">
+          <a class="frame" href="https://roxanne007.github.io/3D-Sine-Games/" target="_blank" rel="noopener"><img src="../../img/sine.webp" alt="3D Sine Games: a grid of boxes rising and falling in a wave, with falling confetti" loading="lazy" width="800" height="500"><span class="tag chip">WebGL</span></a>
+          <h3>3D Sine Games</h3>
+          <p class="how mono">sin(distance + frameCount) · WEBGL</p>
+          <p>A field of boxes rippling on a sine wave, with a camera that sweeps around it and falling confetti.</p>
+          <div class="row"><a href="https://roxanne007.github.io/3D-Sine-Games/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/3D-Sine-Games" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="gen">
+          <a class="frame" href="https://roxanne007.github.io/Noisy-Grid/" target="_blank" rel="noopener"><img src="../../img/noisy.webp" alt="Noisy Grid: a dark grid of dots shifting in size and colour" loading="lazy" width="800" height="500"><span class="tag chip">Generative</span></a>
+          <h3>Noisy Grid</h3>
+          <p class="how mono">Perlin noise · frameCount</p>
+          <p>Every dot's position and size comes from noise that drifts over time.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Noisy-Grid/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/Noisy-Grid" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="media">
+          <a class="frame" href="https://roxanne007.github.io/Webcam-Piano/" target="_blank" rel="noopener"><span class="piano" id="piano" aria-hidden="true"></span><span class="tag chip">Audio · Webcam</span></a>
+          <h3>Webcam Piano</h3>
+          <p class="how mono">frame differencing · pitch mapping</p>
+          <p>Wave at your camera to play. Movement left to right sets the pitch and top to bottom sets the volume.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Webcam-Piano/" target="_blank" rel="noopener">Play</a><a href="https://github.com/roxanne007/Webcam-Piano" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="media">
+          <a class="frame" href="https://roxanne007.github.io/Average-Face/" target="_blank" rel="noopener"><img src="../../img/average.webp" alt="Average Face: a single face beside the blended average of a set of faces" loading="lazy" width="800" height="500"><span class="tag chip">Image</span></a>
+          <h3>Average Face</h3>
+          <p class="how mono">per-pixel averaging · lerp</p>
+          <p>Blends a set of portraits into one composite face, pixel by pixel. Move the mouse to fade between a face and the average.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Average-Face/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/Average-Face" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="media">
+          <a class="frame" href="https://github.com/roxanne007/Instagram-Filter" target="_blank" rel="noopener"><img src="../../img/filter.webp" alt="Instagram Filter: a photo of a child and a husky, next to a sepia, blurred version" loading="lazy" width="800" height="500"><span class="tag chip">Image</span></a>
+          <h3>Instagram Filter</h3>
+          <p class="how mono">pixel arrays · convolution kernels</p>
+          <p>Sepia and a mouse-controlled radial blur written from scratch, plus blur and Sobel edge-detection kernels.</p>
+          <div class="row"><a href="https://github.com/roxanne007/Instagram-Filter" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="gen">
+          <a class="frame" href="https://roxanne007.github.io/Solar-System/" target="_blank" rel="noopener"><img src="../../img/solar.webp" alt="Solar System: an orange sun with an orbiting blue earth and its moon" loading="lazy" width="800" height="500"><span class="tag chip">Simulation</span></a>
+          <h3>Solar System</h3>
+          <p class="how mono">nested transforms · push() / pop()</p>
+          <p>The earth orbits the sun while its moon orbits the earth, each spinning on its own axis.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Solar-System/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/Solar-System" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="web">
+          <a class="frame" href="https://roxanne007.github.io/Fashion-Magazine/" target="_blank" rel="noopener"><img src="../../img/fashion.webp" alt="ROXANNE fashion magazine website homepage with article cards" loading="lazy" width="800" height="500"><span class="tag chip">Website</span></a>
+          <h3>ROXANNE Magazine</h3>
+          <p class="how mono">wireframes → style guide → build</p>
+          <p>An editorial fashion, beauty and travel site, designed from wireframes and a style guide.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Fashion-Magazine/" target="_blank" rel="noopener">Visit</a><a href="https://github.com/roxanne007/Fashion-Magazine" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate" data-cat="web">
+          <a class="frame" href="https://roxanne007.github.io/Theme-park-website/" target="_blank" rel="noopener"><img src="../../img/themepark.webp" alt="Frozen Sahara theme park website with a roller coaster hero and Buy Tickets button" loading="lazy" width="800" height="500"><span class="tag chip">Website</span></a>
+          <h3>Frozen Sahara</h3>
+          <p class="how mono">responsive layout · Google Maps embed</p>
+          <p>A theme park site with an attractions showcase, visitor info and a map to find the park.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Theme-park-website/" target="_blank" rel="noopener">Visit</a><a href="https://github.com/roxanne007/Theme-park-website" target="_blank" rel="noopener">Code</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>Engineer with a <em>client-side brain</em></h2>
+        </div>
+        <p>BSc Computer Science, University of London, with a Sir John's Scholarship.</p>
+      </div>
+      <div class="now" aria-label="Right now">
+        <div><p class="k mono">Building</p><p class="v">Household app, a real-time app for shared households</p></div>
+        <div><p class="k mono">Learning</p><p class="v">Docker and ECS on AWS</p></div>
+        <div><p class="k mono">Based in</p><p class="v">Sydney, open to remote</p></div>
+      </div>
+      <div class="about" style="margin-top: 3rem">
+        <div class="bio">
+          <p>I like owning a product end to end: understanding the problem, shipping it, then watching how people use it and making it better.</p>
+          <p>Alongside engineering I've worked in tenant representation, legal tech support, IT support and commercial tenders. I'm comfortable in front of clients, and I ask why a feature matters before I build it.</p>
+          <div class="skills" aria-label="Skills">
+            <span>TypeScript</span><span>JavaScript</span><span>React</span><span>React Native</span><span>Expo</span><span>Node.js</span><span>Express</span><span>Firebase</span><span>Firestore</span><span>MongoDB</span><span>MySQL</span><span>Python</span><span>Django</span><span>C++</span><span>Java</span><span>C#</span><span>p5.js</span><span>Stripe</span><span>Google Maps</span><span>AWS</span><span>Docker</span><span>Figma</span>
+          </div>
+        </div>
+        <ol class="timeline" aria-label="Experience">
+          <li class="now"><span class="when mono">2022 – now</span><h4>Software Engineer, freelance</h4><p>Full stack web and mobile apps and MVPs for clients and my own products.</p></li>
+          <li class="now"><span class="when mono">2026 – now</span><h4>Business Development Manager, Niche Advisory</h4><p>Office leasing and relocations: discovery, inspections and proposals.</p></li>
+          <li><span class="when mono">2025</span><h4>Specialised Service Officer, InfoTrack</h4><p>Supported law firms on a legal technology platform.</p></li>
+          <li><span class="when mono">2024 – 2026</span><h4>Marketing &amp; CX Operations, BellMorin Interests</h4><p>Built Tableau reports that found where enquiries dropped off.</p></li>
+          <li><span class="when mono">2023 – 2024</span><h4>Bidding Coordinator &amp; IT Support, MBMPL</h4><p>On-site IT support and commercial tenders.</p></li>
+          <li><span class="when mono">2022</span><h4>Business Development Intern, Equinix</h4><p>Market analysis for a global data-centre company.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build<br><em>something.</em></h2>
+      <div class="email">
+        <code id="email">roxannemaryb@gmail.com</code>
+        <button class="btn primary" type="button" id="copy">Copy email</button>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/roxanne007" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/roxanne-mary-bell-a0893013a" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Roxanne-Mary Bell · Sydney</span>
+    <span>Hand-built, no templates · press <kbd>/</kbd> for the menu</span>
+  </div>
+</footer>
+
+<div class="cmd-bg" id="cmd" hidden>
+  <div class="cmd" role="dialog" aria-modal="true" aria-label="Command menu">
+    <label for="cmd-input" class="sr">Type a command</label>
+    <input id="cmd-input" type="text" placeholder="Jump to, copy, switch theme…" autocomplete="off" spellcheck="false">
+    <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+    <div class="foot mono"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<div class="cursor" id="cursor" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(pointer: fine)').matches;
+  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+
+  // ---------- noise ----------
+  const P = new Uint8Array(512);
+  { const p = [...Array(256).keys()];
+    for (let i = 255; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10), lerp = (a, b, t) => a + (b - a) * t;
+  const grad = (h, x, y) => ((h & 1) ? -x : x) + ((h & 2) ? -y : y);
+  function noise(x, y) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255; x -= Math.floor(x); y -= Math.floor(y);
+    const u = fade(x), v = fade(y), a = P[X] + Y, b = P[X + 1] + Y;
+    return lerp(lerp(grad(P[a], x, y), grad(P[b], x - 1, y), u), lerp(grad(P[a + 1], x, y - 1), grad(P[b + 1], x - 1, y - 1), u), v);
+  }
+
+  // ---------- toast ----------
+  const toastEl = $('#toast'); let toastT;
+  function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 1900); }
+
+  // ---------- particle name ----------
+  const art = $('#art'), cv = $('#particles'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, parts = [], buckets = [], mouse = { x: -1e4, y: -1e4 }, party = false, visible = true, t = 0, built = false;
+  const BUCKETS = 28;
+
+  function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function palette() {
+    const stops = [css('--pink'), css('--orange'), css('--cyan')].map(hexToRgb);
+    const out = [];
+    for (let i = 0; i < BUCKETS; i++) {
+      const f = i / (BUCKETS - 1) * 2, k = Math.min(1, Math.floor(f)), r = f - k;
+      const a = stops[k], b = stops[Math.min(2, k + 1)];
+      out.push(`rgb(${a.map((v, j) => Math.round(lerp(v, b[j], r))).join(',')})`);
+    }
+    return out;
+  }
+  let colors = palette();
+
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = art.clientWidth; H = art.clientHeight;
+    if (!W || !H) return;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const lines = W < 640 ? ['ROXANNE', 'MARY', 'BELL'] : ['ROXANNE-MARY', 'BELL'];
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const o = off.getContext('2d');
+    const fam = '900 100px Unbounded, "Arial Black", sans-serif';
+    o.font = fam;
+    const widest = Math.max(...lines.map(l => o.measureText(l).width));
+    const size = Math.min(100 * (W * 0.98) / widest, (H * 0.94) / (lines.length * 0.98));
+    o.font = fam.replace('100px', size.toFixed(1) + 'px');
+    o.textBaseline = 'alphabetic'; o.fillStyle = '#fff';
+    const lh = size * 0.98, top = (H - lh * lines.length) / 2 + size * 0.8;
+    lines.forEach((l, i) => o.fillText(l, 0, top + i * lh));
+    const data = o.getImageData(0, 0, W, H).data;
+    let gap = Math.max(3, Math.round(size / 22));
+    let pts;
+    for (;;) {
+      pts = [];
+      for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) if (data[(y * W + x) * 4 + 3] > 140) pts.push([x, y]);
+      if (pts.length <= 3200 || gap > 12) break;
+      gap++;
+    }
+    const minX = Math.min(...pts.map(p => p[0])), maxX = Math.max(...pts.map(p => p[0]));
+    const old = parts;
+    parts = pts.map(([x, y], i) => {
+      const prev = old[i];
+      const sx = prev ? prev.x : (reduce ? x : x + (Math.random() - 0.5) * 60);
+      const sy = prev ? prev.y : (reduce ? y : y + (Math.random() - 0.5) * 60);
+      return { x: sx, y: sy, vx: 0, vy: 0, tx: x, ty: y, s: gap * 0.62, c: Math.round(((x - minX) / Math.max(1, maxX - minX)) * (BUCKETS - 1)) };
+    });
+    buckets = Array.from({ length: BUCKETS }, () => []);
+    parts.forEach(p => buckets[p.c].push(p));
+    built = true;
+    draw();
+  }
+
+  function step() {
+    const R = Math.max(70, Math.min(130, W * 0.11)), R2 = R * R;
+    for (const p of parts) {
+      const wob = reduce ? 0 : noise(p.tx * 0.01 + t, p.ty * 0.01) * 2.2;
+      let ax = (p.tx + wob - p.x) * 0.055, ay = (p.ty + wob - p.y) * 0.055;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 6; ax += dx / d * f; ay += dy / d * f; }
+      p.vx = (p.vx + ax) * 0.84; p.vy = (p.vy + ay) * 0.84;
+      p.x += p.vx; p.y += p.vy;
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const shift = party ? Math.floor(t * 40) : 0;
+    for (let b = 0; b < BUCKETS; b++) {
+      const list = buckets[b]; if (!list.length) continue;
+      ctx.fillStyle = colors[(b + shift) % BUCKETS];
+      for (const p of list) ctx.fillRect(p.x, p.y, p.s, p.s);
+    }
+  }
+  function loop() {
+    if (visible && built && !reduce) { t += 0.006; step(); draw(); }
+    requestAnimationFrame(loop);
+  }
+  function smash(cx, cy) {
+    if (reduce) return;
+    for (const p of parts) {
+      const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1, f = 14 + Math.random() * 26;
+      p.vx += dx / d * f + (Math.random() - 0.5) * 8; p.vy += dy / d * f + (Math.random() - 0.5) * 8;
+    }
+  }
+  art.addEventListener('pointermove', e => { const r = art.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  art.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+  art.addEventListener('pointerdown', e => { const r = art.getBoundingClientRect(); smash(e.clientX - r.left, e.clientY - r.top); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(art);
+  let rw = 0;
+  new ResizeObserver(() => { if (art.clientWidth !== rw) { rw = art.clientWidth; build(); } }).observe(art);
+  (document.fonts && document.fonts.load ? document.fonts.load('900 100px Unbounded') : Promise.resolve()).catch(() => {}).then(() => { build(); });
+  if (reduce) $('#hint').textContent = 'motion is off to match your settings';
+  loop();
+
+  // ---------- rotating tagline ----------
+  const rot = $('#rot');
+  const phrases = ['products people use', 'apps for your phone', 'games you can play', 'art that moves', 'tools that save time'];
+  if (!reduce) {
+    let i = 0, ch = phrases[0].length, del = true, wait = 26;
+    setInterval(() => {
+      if (wait-- > 0) return;
+      const w = phrases[i];
+      if (del) { ch--; if (ch <= 0) { del = false; i = (i + 1) % phrases.length; } }
+      else { ch++; if (ch >= phrases[i].length) { del = true; wait = 34; } }
+      rot.textContent = phrases[del ? i : i].slice(0, Math.max(0, ch)) || '​';
+    }, 55);
+  }
+
+  // ---------- clock ----------
+  const clock = $('#clock');
+  const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: '2-digit', minute: '2-digit', hour12: false });
+  const tick = () => { clock.textContent = 'Sydney ' + fmt.format(new Date()); };
+  tick(); setInterval(tick, 15000);
+
+  // ---------- theme ----------
+  function currentDark() { const a = root.getAttribute('data-theme'); return a ? a === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches; }
+  function recolor() { colors = palette(); if (built) draw(); }
+  function toggleTheme() { root.setAttribute('data-theme', currentDark() ? 'light' : 'dark'); recolor(); }
+  $('#theme').addEventListener('click', toggleTheme);
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', recolor);
+  new MutationObserver(recolor).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ---------- filters ----------
+  const fbtns = document.querySelectorAll('.filters button'), plates = document.querySelectorAll('.plate');
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    fbtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    plates.forEach(p => { p.hidden = !(b.dataset.f === 'all' || p.dataset.cat === b.dataset.f); });
+  }));
+
+  // ---------- tilt ----------
+  if (finePointer && !reduce) {
+    document.querySelectorAll('.frame').forEach(f => {
+      f.addEventListener('pointermove', e => {
+        const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        f.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+        f.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+        f.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        f.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      f.addEventListener('pointerleave', () => { f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // ---------- cursor ----------
+  if (finePointer && !reduce) {
+    const c = $('#cursor'); c.hidden = false;
+    let cx = -100, cy = -100, x = -100, y = -100;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+    document.addEventListener('pointerover', e => { c.classList.toggle('big', !!e.target.closest('a, button, .art')); });
+    document.addEventListener('pointerleave', () => { x = y = -100; });
+    (function follow() { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; c.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(follow); })();
+  }
+
+  // ---------- piano tile ----------
+  const piano = $('#piano');
+  const hues = [330, 350, 15, 35, 55, 140, 170, 195, 215, 250, 280, 300, 320, 340];
+  const keys = hues.map(() => piano.appendChild(document.createElement('span')));
+  let pt = Math.random() * 10;
+  (function playKeys() {
+    if (!reduce) pt += 0.025;
+    keys.forEach((k, i) => {
+      const v = Math.max(0, noise(i * 0.35, pt) * 1.9);
+      k.style.background = `linear-gradient(to top, hsla(${hues[i]}, 90%, 62%, ${Math.min(1, v + 0.1)}) ${Math.round(v * 100)}%, transparent ${Math.round(v * 100)}%)`;
+    });
+    if (!reduce) requestAnimationFrame(playKeys);
+  })();
+
+  // ---------- copy email ----------
+  function copyEmail() {
+    const text = $('#email').textContent;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Email selected. Press ⌘C to copy'); };
+    try { navigator.clipboard.writeText(text).then(() => toast('Email copied'), fallback); } catch (e) { fallback(); }
+  }
+  $('#copy').addEventListener('click', copyEmail);
+
+  // ---------- command menu ----------
+  const cmd = $('#cmd'), input = $('#cmd-input'), list = $('#cmd-list');
+  const go = id => () => { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const commands = [
+    { n: 'Products', g: 'Jump to', run: go('work') },
+    { n: 'Sketchbook', g: 'Jump to', run: go('sketchbook') },
+    { n: 'About and experience', g: 'Jump to', run: go('about') },
+    { n: 'Contact', g: 'Jump to', run: go('contact') },
+    { n: 'Copy email address', g: 'Action', run: copyEmail },
+    { n: 'Switch light / dark theme', g: 'Action', run: toggleTheme },
+    { n: 'Smash the name', g: 'Fun', run: () => { go('top')(); setTimeout(() => smash(W / 2, H / 2), 350); } },
+    { n: 'Party mode', g: 'Fun', run: () => { party = !party; toast(party ? 'Party mode on' : 'Party mode off'); } },
+    { n: 'GitHub', g: 'Open', run: () => { location.href = 'https://github.com/roxanne007'; } },
+    { n: 'LinkedIn', g: 'Open', run: () => { location.href = 'https://www.linkedin.com/in/roxanne-mary-bell-a0893013a'; } },
+  ];
+  let shown = commands, sel = 0, lastFocus = null;
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    shown = commands.filter(c => !q || (c.n + ' ' + c.g).toLowerCase().includes(q));
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = '';
+    shown.forEach((c, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === sel)); li.id = 'cmd-' + i;
+      li.innerHTML = `<span></span><span class="g mono"></span>`;
+      li.children[0].textContent = c.n; li.children[1].textContent = c.g;
+      li.addEventListener('pointermove', () => { if (sel !== i) { sel = i; render(); } });
+      li.addEventListener('click', () => runSel(i));
+      list.appendChild(li);
+    });
+    if (!shown.length) { const li = document.createElement('li'); li.textContent = 'No matches. Try "contact" or "theme".'; li.className = 'g'; list.appendChild(li); }
+    input.setAttribute('aria-activedescendant', shown.length ? 'cmd-' + sel : '');
+  }
+  function openCmd() { lastFocus = document.activeElement; cmd.hidden = false; input.value = ''; sel = 0; render(); input.focus(); }
+  function closeCmd() { cmd.hidden = true; if (lastFocus) lastFocus.focus(); }
+  function runSel(i) { const c = shown[i]; if (!c) return; closeCmd(); c.run(); }
+  $('#cmd-open').addEventListener('click', openCmd);
+  cmd.addEventListener('click', e => { if (e.target === cmd) closeCmd(); });
+  input.addEventListener('input', () => { sel = 0; render(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runSel(sel); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeCmd(); }
+    else if (e.key === 'Tab') { e.preventDefault(); }
+  });
+  addEventListener('keydown', e => {
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); cmd.hidden ? openCmd() : closeCmd(); }
+  });
+})();
+</script>
+<a href="../../" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #16151a;border-radius:6px;background:#fff;color:#16151a;box-shadow:2px 2px 0 #16151a;font:600 13px/1.1 system-ui,-apple-system,sans-serif;text-decoration:none">
+<span style="width:8px;height:8px;border-radius:50%;background:#c81e66"></span>Version 2 · particle name · archived. Back to the current portfolio →</a>
+</body>
+</html>

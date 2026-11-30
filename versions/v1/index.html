@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Roxanne-Mary Bell">
+<meta property="og:description" content="Full stack engineer in Sydney. React, React Native, Node.js, Firebase, and creative coding.">
+<title>Roxanne-Mary Bell</title>
+<meta name="description" content="Roxanne-Mary Bell, full stack engineer in Sydney. React, React Native, Node.js, Firebase, and creative coding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+html, body { margin: 0; } img { max-width: 100%; }
+/* Layout: a creative coder's sketchbook. Graph-paper ground, a live noise-field hero,
+   work pinned as captioned plates, one magenta ink used sparingly. */
+:root {
+  --paper: #f2f3f8;
+  --surface: #ffffff;
+  --ink: #15182c;
+  --muted: #595f7a;
+  --rule: rgba(21, 24, 44, 0.09);
+  --grid: rgba(21, 24, 44, 0.045);
+  --accent: #d11f6a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(209, 31, 106, 0.1);
+  --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --max: 1180px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1020; --surface: #161a2f; --ink: #eceef8; --muted: #a0a6c4;
+    --rule: rgba(236, 238, 248, 0.1); --grid: rgba(236, 238, 248, 0.04);
+    --accent: #ff5e9c; --accent-ink: #1a0611; --accent-soft: rgba(255, 94, 156, 0.13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1020; --surface: #161a2f; --ink: #eceef8; --muted: #a0a6c4;
+  --rule: rgba(236, 238, 248, 0.1); --grid: rgba(236, 238, 248, 0.04);
+  --accent: #ff5e9c; --accent-ink: #1a0611; --accent-soft: rgba(255, 94, 156, 0.13);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font: 400 17px/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.mono { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.02em; }
+
+/* ---------- header ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.mark { font: 800 1.15rem/1 var(--f-display); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+nav.links { display: flex; gap: 22px; }
+nav.links a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--muted); }
+nav.links a:hover { color: var(--ink); }
+@media (max-width: 560px) { nav.links { gap: 14px; } nav.links a.hide-sm { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: clamp(4rem, 11vw, 8.5rem) clamp(3rem, 7vw, 5rem); pointer-events: none; }
+.hero .wrap a, .hero .wrap button { pointer-events: auto; }
+.status {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 10px;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--surface);
+  font-size: 0.85rem; font-weight: 500; color: var(--muted);
+}
+.status b { width: 8px; height: 8px; border-radius: 50%; background: #1fae6b; box-shadow: 0 0 0 4px rgba(31, 174, 107, 0.16); }
+h1 {
+  font: 800 clamp(3.1rem, 11.5vw, 8.6rem)/0.9 var(--f-display);
+  letter-spacing: -0.045em; margin: 1.6rem 0 0; text-wrap: balance;
+}
+h1 .hy { color: var(--accent); }
+.lede { max-width: 36ch; font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.45; margin: 1.6rem 0 0; }
+.lede strong { font-weight: 600; background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+  font: 600 0.98rem/1 var(--f-body); text-decoration: none; border: 1.5px solid var(--ink); cursor: pointer;
+  background: transparent; color: var(--ink); transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.hero-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: clamp(2.5rem, 6vw, 4rem); color: var(--muted); }
+.toggle-motion { background: var(--surface); border: 1px solid var(--rule); color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.toggle-motion:hover { color: var(--ink); }
+
+/* ---------- sections ---------- */
+section.block { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px 48px; align-items: end; margin-bottom: 2.5rem; }
+@media (max-width: 760px) { .head { grid-template-columns: 1fr; } }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.6rem; }
+h2 { font: 800 clamp(2.1rem, 5.4vw, 3.6rem)/1 var(--f-display); letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.head p { color: var(--muted); margin: 0; max-width: 52ch; }
+
+/* products */
+.products { display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+.product {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: 12px 40px; align-items: baseline;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--rule);
+}
+.product h3 { font: 600 clamp(1.35rem, 2.6vw, 1.8rem)/1.15 var(--f-display); letter-spacing: -0.02em; margin: 0; }
+.product p { margin: 0; color: var(--muted); }
+.product .stack { margin-top: 0.6rem; color: var(--ink); }
+.chip { display: inline-block; white-space: nowrap; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.chip.live { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+.product a.chip { text-decoration: none; }
+.product a.chip:hover { border-color: var(--accent); }
+@media (max-width: 760px) { .product { grid-template-columns: 1fr; } }
+
+/* plates */
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+@media (max-width: 980px) { .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .plates { grid-template-columns: 1fr; } }
+.plate { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.plate .frame {
+  position: relative; display: block; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 10px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 1px 0 var(--rule);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.plate .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plate .frame:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 18px 40px -20px rgba(15, 18, 40, 0.45); }
+.plate .frame .tag { position: absolute; left: 10px; top: 10px; }
+.plate h3 { font: 600 1.25rem/1.2 var(--f-display); letter-spacing: -0.015em; margin: 0; }
+.plate .how { color: var(--accent); }
+.plate p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.plate .row { display: flex; gap: 16px; flex-wrap: wrap; }
+.plate .row a { font-weight: 600; font-size: 0.92rem; text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; }
+.plate .row a:hover { color: var(--accent); }
+.piano { display: grid; grid-template-columns: repeat(14, 1fr); width: 100%; height: 100%; background: #0d0f1d; }
+.piano span { border-right: 1px solid rgba(255,255,255,0.06); }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+.about .bio p { margin: 0 0 1rem; max-width: 60ch; }
+.skills { display: grid; gap: 14px; margin-top: 1.8rem; }
+.skills div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+@media (max-width: 480px) { .skills div { grid-template-columns: 1fr; gap: 4px; } }
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0; }
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 1.5px solid var(--ink); }
+.timeline li { position: relative; padding: 0 0 1.5rem 1.4rem; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 0.5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+.timeline li.now::before { background: var(--accent); border-color: var(--accent); }
+.timeline .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline h4 { margin: 0.2rem 0 0.1rem; font: 600 1.05rem/1.3 var(--f-body); }
+.timeline p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* contact */
+.contact { border-top: 1.5px solid var(--ink); }
+.contact h2 { font-size: clamp(2.6rem, 9vw, 6.4rem); letter-spacing: -0.045em; }
+.contact h2 span { color: var(--accent); }
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 2rem; }
+.email code { font: 500 clamp(1rem, 2.6vw, 1.35rem)/1.3 var(--f-mono); padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; user-select: all; overflow-wrap: anywhere; }
+.socials { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 1.8rem; }
+.socials a { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--accent); }
+footer { padding-block: 2rem; color: var(--muted); border-top: 1px solid var(--rule); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>RMB</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#sketchbook">Sketchbook</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="status"><b aria-hidden="true"></b>Open to full stack and frontend roles · Sydney or remote</span>
+      <h1>Roxanne<span class="hy">-</span>Mary<br>Bell</h1>
+      <p class="lede">Full stack engineer. I ship <strong>web and mobile products</strong> with React, React Native, Node.js and Firebase, and I write code that <strong>moves, plays and makes noise</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-foot">
+        <span class="mono">Perlin noise field · 28px grid · move your cursor through it</span>
+        <button class="toggle-motion mono" id="motion" type="button" aria-pressed="false">Pause motion</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Products</p>
+          <h2>Things people use</h2>
+        </div>
+        <p>Since 2022 I've been building and shipping apps for clients and for myself, owning each one from the first conversation to supporting it in production.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <h3>Food waste marketplace</h3>
+          <div>
+            <p>A mobile marketplace where restaurants and cafes sell surplus food at a discount instead of throwing it away.</p>
+            <p class="stack mono">React Native · Firebase · JavaScript</p>
+          </div>
+          <span class="chip">Mobile app</span>
+        </article>
+        <article class="product">
+          <h3>Household app</h3>
+          <div>
+            <p>An app for shared households that keeps everyone in the house in sync in real time.</p>
+            <p class="stack mono">React Native · Expo · Node.js · Firestore</p>
+          </div>
+          <span class="chip">In private development</span>
+        </article>
+        <article class="product">
+          <h3>Events Finder</h3>
+          <div>
+            <p>Local event discovery with geolocation and category filters, built mobile-first so it stays quick on a phone.</p>
+            <p class="stack mono">React Native · Firebase · Google Maps</p>
+          </div>
+          <span class="chip">Mobile app</span>
+        </article>
+        <article class="product">
+          <h3>Music Turntable</h3>
+          <div>
+            <p>Dual DJ decks with waveforms, looping, cue, pitch and a crossfader. I built it as a JUCE C++ desktop app, then ported it to the browser.</p>
+            <p class="stack mono">C++ · JUCE · JavaScript · WaveSurfer.js</p>
+          </div>
+          <a class="chip live" href="https://roxanne007.github.io/Music-Turntable/" target="_blank" rel="noopener">Live demo ↗</a>
+        </article>
+        <article class="product">
+          <h3>Algorithmic trading bot</h3>
+          <div>
+            <p>Automates trades and back-tests strategies against live market data.</p>
+            <p class="stack mono">C++ · OOP · Back-testing</p>
+          </div>
+          <a class="chip live" href="https://github.com/roxanne007/Trading-bot" target="_blank" rel="noopener">View code ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sketchbook">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Sketchbook</p>
+          <h2>Games, graphics and experiments</h2>
+        </div>
+        <p>Creative coding is how I learn. Every one of these runs in the browser, so you can play with it right now.</p>
+      </div>
+      <div class="plates">
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Asteroid-Game/" target="_blank" rel="noopener"><img src="../../img/asteroid.webp" alt="Asteroid Game: a spaceship above a curved planet surface in a starfield" loading="lazy" width="800" height="500"><span class="tag chip">Game</span></a>
+          <h3>Asteroid Game</h3>
+          <p class="how mono">vector physics · collision systems</p>
+          <p>Thrust, rotate and shoot your way through an asteroid field without getting hit.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Asteroid-Game/" target="_blank" rel="noopener">Play</a><a href="https://github.com/roxanne007/Asteroid-Game" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Retro-Arcade-Game/" target="_blank" rel="noopener"><img src="../../img/arcade.webp" alt="Retro Arcade Game: a pixel platformer with clouds, trees, mountains and floating platforms" loading="lazy" width="800" height="500"><span class="tag chip">Game</span></a>
+          <h3>Retro Arcade</h3>
+          <p class="how mono">side-scrolling camera · game state</p>
+          <p>A side-scrolling platformer with gems to collect, platforms to jump, lives and a score.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Retro-Arcade-Game/" target="_blank" rel="noopener">Play</a><a href="https://github.com/roxanne007/Retro-Arcade-Game" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/3D-Sine-Games/" target="_blank" rel="noopener"><img src="../../img/sine.webp" alt="3D Sine Games: a grid of boxes rising and falling in a wave, with falling confetti" loading="lazy" width="800" height="500"><span class="tag chip">WebGL</span></a>
+          <h3>3D Sine Games</h3>
+          <p class="how mono">sin(distance + frameCount) · WEBGL</p>
+          <p>A field of boxes rippling on a sine wave, with a camera that sweeps around it and falling confetti.</p>
+          <div class="row"><a href="https://roxanne007.github.io/3D-Sine-Games/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/3D-Sine-Games" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Noisy-Grid/" target="_blank" rel="noopener"><img src="../../img/noisy.webp" alt="Noisy Grid: a dark grid of dots and short lines shifting in colour" loading="lazy" width="800" height="500"><span class="tag chip">Generative</span></a>
+          <h3>Noisy Grid</h3>
+          <p class="how mono">Perlin noise · frameCount</p>
+          <p>Every dot's position and size comes from noise that drifts over time. The hero at the top of this page grew out of it.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Noisy-Grid/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/Noisy-Grid" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Webcam-Piano/" target="_blank" rel="noopener"><span class="piano" id="piano" aria-hidden="true"></span><span class="tag chip">Audio · Webcam</span></a>
+          <h3>Webcam Piano</h3>
+          <p class="how mono">frame differencing · pitch mapping</p>
+          <p>Wave at your camera to play. Movement left to right sets the pitch and top to bottom sets the volume.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Webcam-Piano/" target="_blank" rel="noopener">Play</a><a href="https://github.com/roxanne007/Webcam-Piano" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Average-Face/" target="_blank" rel="noopener"><img src="../../img/average.webp" alt="Average Face: a single face beside the blended average of a set of faces" loading="lazy" width="800" height="500"><span class="tag chip">Image</span></a>
+          <h3>Average Face</h3>
+          <p class="how mono">per-pixel averaging · lerp</p>
+          <p>Blends a set of portraits into one composite face, pixel by pixel. Move the mouse to fade between a face and the average.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Average-Face/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/Average-Face" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://github.com/roxanne007/Instagram-Filter" target="_blank" rel="noopener"><img src="../../img/filter.webp" alt="Instagram Filter: a photo of a child and a husky, next to a sepia, blurred version" loading="lazy" width="800" height="500"><span class="tag chip">Image</span></a>
+          <h3>Instagram Filter</h3>
+          <p class="how mono">pixel arrays · convolution kernels</p>
+          <p>Sepia and a mouse-controlled radial blur written from scratch, plus blur and Sobel edge-detection kernels.</p>
+          <div class="row"><a href="https://github.com/roxanne007/Instagram-Filter" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Solar-System/" target="_blank" rel="noopener"><img src="../../img/solar.webp" alt="Solar System: an orange sun with an orbiting blue earth and its moon" loading="lazy" width="800" height="500"><span class="tag chip">Simulation</span></a>
+          <h3>Solar System</h3>
+          <p class="how mono">nested transforms · push() / pop()</p>
+          <p>The earth orbits the sun while its moon orbits the earth, each spinning on its own axis.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Solar-System/" target="_blank" rel="noopener">Open</a><a href="https://github.com/roxanne007/Solar-System" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="plate">
+          <a class="frame" href="https://roxanne007.github.io/Fashion-Magazine/" target="_blank" rel="noopener"><img src="../../img/fashion.webp" alt="Roxanne fashion magazine website homepage with article cards" loading="lazy" width="800" height="500"><span class="tag chip">Website</span></a>
+          <h3>ROXANNE Magazine</h3>
+          <p class="how mono">wireframes → style guide → build</p>
+          <p>An editorial fashion, beauty and travel site, designed from wireframes and a style guide.</p>
+          <div class="row"><a href="https://roxanne007.github.io/Fashion-Magazine/" target="_blank" rel="noopener">Visit</a><a href="https://github.com/roxanne007/Fashion-Magazine" target="_blank" rel="noopener">Code</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>Engineer with a client-side brain</h2>
+        </div>
+        <p>BSc Computer Science, University of London, with a Sir John's Scholarship.</p>
+      </div>
+      <div class="about">
+        <div class="bio">
+          <p>I like owning a product end to end: understanding the customer problem, shaping the approach, shipping it, then watching how people use it and making it better.</p>
+          <p>Before and alongside engineering I've worked in tenant representation, legal tech support, IT support and commercial tenders. That means I'm comfortable in front of clients and I ask why a feature matters before I build it.</p>
+          <dl class="skills">
+            <div><dt class="mono">Languages</dt><dd>TypeScript, JavaScript, Python, Java, C++, C#, SQL</dd></div>
+            <div><dt class="mono">Frontend</dt><dd>React, React Native, Expo, p5.js, HTML and CSS</dd></div>
+            <div><dt class="mono">Backend</dt><dd>Node.js, Express, Django, REST APIs</dd></div>
+            <div><dt class="mono">Data &amp; cloud</dt><dd>Firebase, MongoDB, MySQL, AWS, Docker</dd></div>
+            <div><dt class="mono">Integrations</dt><dd>Stripe, Google Maps, Firebase Auth</dd></div>
+          </dl>
+        </div>
+        <ol class="timeline" aria-label="Experience">
+          <li class="now"><span class="when mono">2022 – now</span><h4>Software Engineer, freelance</h4><p>Full stack web and mobile apps and MVPs for clients and my own products.</p></li>
+          <li class="now"><span class="when mono">2026 – now</span><h4>Business Development Manager, Niche Advisory</h4><p>Office leasing and relocations: discovery, inspections and proposals.</p></li>
+          <li><span class="when mono">2025</span><h4>Specialised Service Officer, InfoTrack</h4><p>Supported law firms on a legal technology platform.</p></li>
+          <li><span class="when mono">2024 – 2026</span><h4>Marketing &amp; CX Operations, BellMorin Interests</h4><p>Built Tableau reports that found where enquiries dropped off.</p></li>
+          <li><span class="when mono">2023 – 2024</span><h4>Bidding Coordinator &amp; IT Support, MBMPL</h4><p>On-site IT support and commercial tenders.</p></li>
+          <li><span class="when mono">2022</span><h4>Business Development Intern, Equinix</h4><p>Market analysis for a global data-centre company.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build<br>something<span>.</span></h2>
+      <div class="email">
+        <code id="email">roxannemaryb@gmail.com</code>
+        <button class="btn" type="button" id="copy">Copy email</button>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/roxanne007" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/roxanne-mary-bell-a0893013a" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Roxanne-Mary Bell · Sydney</span>
+    <span>Hand-built. No templates.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ---------- value noise (3D) ----------
+  const P = new Uint8Array(512);
+  { const p = [...Array(256).keys()];
+    for (let i = 255; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const grad = (h, x, y, z) => { const u = (h & 15) < 8 ? x : y, v = (h & 15) < 4 ? y : ((h & 15) === 12 || (h & 15) === 14 ? x : z);
+    return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+  function noise(x, y, z) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    const u = fade(x), v = fade(y), w = fade(z);
+    const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
+    return lerp(lerp(lerp(grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z), u),
+                     lerp(grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z), u), v),
+                lerp(lerp(grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1), u),
+                     lerp(grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1), u), v), w);
+  }
+
+  // ---------- hero field ----------
+  const cv = document.getElementById('field');
+  const ctx = cv.getContext('2d');
+  const hero = cv.parentElement;
+  const btn = document.getElementById('motion');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, dpr = 1, t = Math.random() * 100, running = !reduce.matches, visible = true;
+  let mx = -9999, my = -9999, cols = { ink: '#15182c', accent: '#d11f6a' };
+  const STEP = 28;
+
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    cols.ink = cs.getPropertyValue('--ink').trim() || cols.ink;
+    cols.accent = cs.getPropertyValue('--accent').trim() || cols.accent;
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    const R = Math.min(220, W * 0.35);
+    for (let y = STEP / 2; y < H; y += STEP) {
+      for (let x = STEP / 2; x < W; x += STEP) {
+        const n = noise(x * 0.0042, y * 0.0042, t);
+        let a = n * Math.PI * 3;
+        const dx = mx - x, dy = my - y, d = Math.hypot(dx, dy);
+        const k = d < R ? 1 - d / R : 0;
+        if (k > 0) a = lerp(a, Math.atan2(dy, dx), k * k);
+        const len = 5 + Math.abs(n) * 12 + k * 10;
+        const cx = Math.cos(a) * len / 2, cy = Math.sin(a) * len / 2;
+        ctx.globalAlpha = 0.13 + Math.abs(n) * 0.35 + k * 0.6;
+        ctx.strokeStyle = k > 0.05 ? cols.accent : cols.ink;
+        ctx.lineWidth = 1.4 + k * 1.4;
+        ctx.beginPath(); ctx.moveTo(x - cx, y - cy); ctx.lineTo(x + cx, y + cy); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  let frame = 0;
+  function loop() {
+    if (running && visible) {
+      t += 0.0035;
+      if (frame++ % 90 === 0) readColors();
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  function setRunning(on) {
+    running = on;
+    btn.textContent = on ? 'Pause motion' : 'Play motion';
+    btn.setAttribute('aria-pressed', String(!on));
+    if (!on) { readColors(); draw(); }
+  }
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (!running) draw(); });
+  hero.addEventListener('pointerleave', () => { mx = my = -9999; if (!running) draw(); });
+  btn.addEventListener('click', () => setRunning(!running));
+  new ResizeObserver(() => { size(); draw(); }).observe(hero);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+  const recolor = () => { readColors(); draw(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+  new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  readColors(); size(); setRunning(running); draw(); loop();
+
+  // ---------- webcam piano tile ----------
+  const piano = document.getElementById('piano');
+  const hues = [330, 350, 15, 40, 60, 140, 175, 200, 225, 255, 280, 300, 320, 340];
+  const keys = hues.map(() => piano.appendChild(document.createElement('span')));
+  let pt = Math.random() * 10;
+  function playKeys() {
+    if (running) pt += 0.02;
+    keys.forEach((k, i) => {
+      const v = Math.max(0, noise(i * 0.35, pt, 3.7) * 1.8);
+      k.style.background = `linear-gradient(to top, hsla(${hues[i]}, 85%, 62%, ${Math.min(1, v)}) ${Math.round(v * 100)}%, transparent ${Math.round(v * 100)}%)`;
+    });
+    requestAnimationFrame(playKeys);
+  }
+  playKeys();
+
+  // ---------- copy email ----------
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', () => {
+    const text = document.getElementById('email').textContent;
+    const done = ok => { copy.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => copy.textContent = 'Copy email', 1800); };
+    try {
+      navigator.clipboard.writeText(text).then(() => done(true), () => { selectEmail(); done(false); });
+    } catch (e) { selectEmail(); done(false); }
+  });
+  function selectEmail() { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+})();
+</script>
+<a href="../../" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #16151a;border-radius:6px;background:#fff;color:#16151a;box-shadow:2px 2px 0 #16151a;font:600 13px/1.1 system-ui,-apple-system,sans-serif;text-decoration:none">
+<span style="width:8px;height:8px;border-radius:50%;background:#c81e66"></span>Version 1 · the first redesign · archived. Back to the current portfolio →</a>
+</body>
+</html>
